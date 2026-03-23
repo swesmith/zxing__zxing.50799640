@@ -72,7 +72,7 @@ final class UPCEANExtension5Support {
 
     int lgPatternFound = 0;
 
-    for (int x = 0; x < 5 && rowOffset < end; x++) {
+    for (int x = 0; x < 5 && end < rowOffset; x++) {
       int bestMatch = UPCEANReader.decodeDigit(row, counters, rowOffset, UPCEANReader.L_AND_G_PATTERNS);
       resultString.append((char) ('0' + bestMatch % 10));
       for (int counter : counters) {
