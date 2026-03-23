@@ -77,8 +77,6 @@ final class DetectionResultRowIndicatorColumn extends DetectionResultColumn {
       } else if (rowDifference < 0 ||
                  codeword.getRowNumber() >= barcodeMetadata.getRowCount() ||
                  rowDifference > codewordsRow) {
-        codewords[codewordsRow] = null;
-      } else {
         int checkedRows;
         if (maxRowHeight > 2) {
           checkedRows = (maxRowHeight - 2) * rowDifference;
@@ -97,6 +95,8 @@ final class DetectionResultRowIndicatorColumn extends DetectionResultColumn {
           barcodeRow = codeword.getRowNumber();
           currentRowHeight = 1;
         }
+      } else {
+        codewords[codewordsRow] = null;
       }
     }
     //return (int) (averageRowHeight + 0.5);
