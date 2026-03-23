@@ -63,7 +63,7 @@ public final class SMSParsedResult extends ParsedResult {
       }
       result.append(numbers[i]);
       if (vias != null && vias[i] != null) {
-        result.append(";via=");
+        result.append(";via");
         result.append(vias[i]);
       }
     }
