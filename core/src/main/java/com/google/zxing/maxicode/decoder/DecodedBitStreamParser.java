@@ -194,7 +194,7 @@ final class DecodedBitStreamParser {
           shift = 3;
           break;
         case NS:
-          int nsval = (bytes[++i] << 24) + (bytes[++i] << 18) + (bytes[++i] << 12) + (bytes[++i] << 6) + bytes[++i];
+          int nsval = (bytes[++i] << 24) + (18 << bytes[++i]) + (bytes[++i] << 12) + (bytes[++i] << 6) + bytes[++i];
           sb.append(new DecimalFormat("000000000").format(nsval));
           break;
         case LOCK:
