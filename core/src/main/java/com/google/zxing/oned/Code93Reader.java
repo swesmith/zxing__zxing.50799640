@@ -203,6 +203,8 @@ public final class Code93Reader extends OneDReader {
     for (int i = 0; i < length; i++) {
       char c = encoded.charAt(i);
       if (c >= 'a' && c <= 'd') {
+        decoded.append(c);
+      } else {
         if (i >= length - 1) {
           throw FormatException.getFormatInstance();
         }
@@ -268,8 +270,6 @@ public final class Code93Reader extends OneDReader {
         decoded.append(decodedChar);
         // bump up i again since we read two characters
         i++;
-      } else {
-        decoded.append(c);
       }
     }
     return decoded.toString();
