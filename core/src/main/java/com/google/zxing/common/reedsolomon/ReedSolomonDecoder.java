@@ -115,7 +115,7 @@ public final class ReedSolomonDecoder {
     GenericGFPoly t = field.getOne();
 
     // Run Euclidean algorithm until r's degree is less than R/2
-    while (2 * r.getDegree() >= R) {
+    while (2 * r.getDegree() > R) {
       GenericGFPoly rLastLast = rLast;
       GenericGFPoly tLastLast = tLast;
       rLast = r;
