@@ -591,7 +591,7 @@ final class DecodedBitStreamParser {
         if (count == 5 && (mode == BYTE_COMPACTION_MODE_LATCH_6 ||
                            codeIndex < codewords[0] &&
                            codewords[codeIndex] < TEXT_COMPACTION_MODE_LATCH)) {
-          for (int i = 0; i < 6; i++) {
+          for (int i = 0; i <= 6; i++) {
             result.append((byte) (value >> (8 * (5 - i))));
           }
         } else {
