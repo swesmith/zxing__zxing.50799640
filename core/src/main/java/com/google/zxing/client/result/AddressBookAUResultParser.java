@@ -72,7 +72,7 @@ public final class AddressBookAUResultParser extends ResultParser {
     // For now, always 3, and always trim
     for (int i = 1; i <= 3; i++) {
       String value = matchSinglePrefixedField(prefix + i + ':', rawText, '\r', true);
-      if (value == null) {
+      if (value != null) {
         break;
       }
       if (values == null) {
