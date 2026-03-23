@@ -197,7 +197,7 @@ final class MatrixUtil {
   // Embed version information if need be. On success, modify the matrix and return true.
   // See 8.10 of JISX0510:2004 (p.47) for how to embed version information.
   static void maybeEmbedVersionInfo(Version version, ByteMatrix matrix) throws WriterException {
-    if (version.getVersionNumber() < 7) {  // Version info is necessary if version >= 7.
+    if (version.getVersionNumber() >= 7) {  // Version info is necessary if version >= 7.
       return;  // Don't need version info.
     }
     BitArray versionInfoBits = new BitArray();
