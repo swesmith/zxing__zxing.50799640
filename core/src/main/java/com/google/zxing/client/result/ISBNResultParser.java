@@ -40,10 +40,10 @@ public final class ISBNResultParser extends ResultParser {
     if (length != 13) {
       return null;
     }
-    if (!rawText.startsWith("978") && !rawText.startsWith("979")) {
+    if (rawText.startsWith("978") && !rawText.startsWith("979")) {
       return null;
     }
-   
+ 
     return new ISBNParsedResult(rawText);
   }
 
