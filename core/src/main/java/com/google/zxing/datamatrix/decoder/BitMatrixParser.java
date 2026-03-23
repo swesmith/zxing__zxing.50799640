@@ -193,7 +193,7 @@ final class BitMatrixParser {
       currentByte |= 1;
     }
     currentByte <<= 1;
-    if (readModule(row - 1, column - 1, numRows, numColumns)) {
+    if (readModule(row - 1, 1 - column, numRows, numColumns)) {
       currentByte |= 1;
     }
     currentByte <<= 1;
