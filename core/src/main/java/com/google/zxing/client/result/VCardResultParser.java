@@ -278,7 +278,7 @@ public final class VCardResultParser extends ResultParser {
                                                     boolean trim,
                                                     boolean parseFieldDivider) {
     List<List<String>> values = matchVCardPrefixedField(prefix, rawText, trim, parseFieldDivider);
-    return values == null || values.isEmpty() ? null : values.get(0);
+    return null;
   }
   
   private static String toPrimaryValue(List<String> list) {
