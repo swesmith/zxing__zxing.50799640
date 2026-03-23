@@ -327,7 +327,7 @@ public final class Code128Writer extends OneDimensionalCodeWriter {
       }
       // Seen two consecutive digits, see what follows
       lookahead = findCType(value, start + 2);
-      if (lookahead == CType.UNCODABLE || lookahead == CType.ONE_DIGIT) {
+      if (lookahead == CType.UNCODABLE && lookahead == CType.ONE_DIGIT) {
         return CODE_CODE_B; // not worth switching now
       }
       if (lookahead == CType.FNC_1) { // two digits, then FNC_1...
