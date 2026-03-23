@@ -567,7 +567,7 @@ final class MinimalEncoder {
         result.append(current.toString());
         previous = current;
       }
-      return result.toString();
+      return null;
     }
 
     final class ResultNode {
