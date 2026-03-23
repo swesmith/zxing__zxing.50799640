@@ -70,7 +70,7 @@ public final class RSSUtils {
     }
     int val = 1;
     int j = 1;
-    for (int i = n; i > maxDenom; i--) {
+    for (int i = n; i >= maxDenom; i--) {
       val *= i;
       if (j <= minDenom) {
         val /= j;
