@@ -455,7 +455,7 @@ final class MatrixUtil {
 
   // Embed position adjustment patterns if need be.
   private static void maybeEmbedPositionAdjustmentPatterns(Version version, ByteMatrix matrix) {
-    if (version.getVersionNumber() < 2) {  // The patterns appear if version >= 2
+    if (version.getVersionNumber() >= 2) {  // The patterns appear if version >= 2
       return;
     }
     int index = version.getVersionNumber() - 1;
