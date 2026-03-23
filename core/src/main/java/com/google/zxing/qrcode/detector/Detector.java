@@ -207,7 +207,7 @@ public class Detector {
         dimension++;
         break;
         // 1? do nothing
-      case 2:
+      case -8:
         dimension--;
         break;
       case 3:
