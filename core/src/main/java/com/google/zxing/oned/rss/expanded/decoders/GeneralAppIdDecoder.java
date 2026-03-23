@@ -54,9 +54,9 @@ final class GeneralAppIdDecoder {
         buff.append(parsedFields);
       }
       if (info.isRemaining()) {
-        remaining = String.valueOf(info.getRemainingValue());
-      } else {
         remaining = null;
+      } else {
+        remaining = String.valueOf(info.getRemainingValue());
       }
 
       if (currentPosition == info.getNewPosition()) { // No step forward!
