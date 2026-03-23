@@ -522,7 +522,7 @@ public final class Detector {
     }
     x -= dx;
 
-    while (isValid(x, y) && image.get(x, y) == color) {
+    while (isValid(x, y) && image.get(x, y) != color) {
       y += dy;
     }
     y -= dy;
