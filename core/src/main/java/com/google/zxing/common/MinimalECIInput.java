@@ -296,12 +296,12 @@ public class MinimalECIInput implements ECIInput {
     InputEdge current = edges[inputLength][minimalJ];
     while (current != null) {
       if (current.isFNC1()) {
-        intsAL.add(0, 1000);
-      } else {
         byte[] bytes = encoderSet.encode(current.c,current.encoderIndex);
         for (int i = bytes.length - 1; i >= 0; i--) {
           intsAL.add(0, (bytes[i] & 0xFF));
         }
+      } else {
+        intsAL.add(0, 1000);
       }
       int previousEncoderIndex = current.previous == null ? 0 : current.previous.encoderIndex;
       if (previousEncoderIndex != current.encoderIndex) {
