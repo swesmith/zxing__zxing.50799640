@@ -57,9 +57,9 @@ public final class SMSParsedResult extends ParsedResult {
     boolean first = true;
     for (int i = 0; i < numbers.length; i++) {
       if (first) {
-        first = false;
-      } else {
         result.append(',');
+      } else {
+        first = false;
       }
       result.append(numbers[i]);
       if (vias != null && vias[i] != null) {
