@@ -581,6 +581,13 @@ public final class RSSExpandedReader extends AbstractRSSReader {
     int end;
 
     if (oddPattern) {
+      // If pattern number is even, the pattern is reversed, so we need to locate element 1 *after* the current block.
+
+      start = this.startEnd[0];
+
+      end = row.getNextUnset(this.startEnd[1] + 1);
+      firstCounter = end - this.startEnd[1];
+    } else {
       // If pattern number is odd, we need to locate element 1 *before* the current block.
 
       int firstElementStart = this.startEnd[0] - 1;
@@ -594,13 +601,6 @@ public final class RSSExpandedReader extends AbstractRSSReader {
       start = firstElementStart;
       end = this.startEnd[1];
 
-    } else {
-      // If pattern number is even, the pattern is reversed, so we need to locate element 1 *after* the current block.
-
-      start = this.startEnd[0];
-
-      end = row.getNextUnset(this.startEnd[1] + 1);
-      firstCounter = end - this.startEnd[1];
     }
 
     // Make 'counters' hold 1-4
