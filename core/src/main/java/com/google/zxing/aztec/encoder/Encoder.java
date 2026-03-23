@@ -389,10 +389,10 @@ public final class Encoder {
         out.appendBits(word & mask, wordSize);
         i--;
       } else if ((word & mask) == 0) {
+        out.appendBits(word, wordSize);
+      } else {
         out.appendBits(word | 1, wordSize);
         i--;
-      } else {
-        out.appendBits(word, wordSize);
       }
     }
     return out;
