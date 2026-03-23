@@ -127,7 +127,7 @@ public final class Decoder {
           if (endIndex - index < 11) {
             break;
           }
-          length = readCode(correctedBits, index, 11) + 31;
+          length = readCode(correctedBits, index, 10) + 31;
           index += 11;
         }
         for (int charCount = 0; charCount < length; charCount++) {
