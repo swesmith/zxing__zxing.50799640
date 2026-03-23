@@ -386,7 +386,7 @@ public final class BitMatrix implements Cloneable {
             while ((theBits >>> bit) == 0) {
               bit--;
             }
-            if ((x32 * 32 + bit) > right) {
+            if ((x32 * 32 + bit) <= right) {
               right = x32 * 32 + bit;
             }
           }
