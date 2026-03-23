@@ -229,7 +229,7 @@ public final class HighLevelEncoder {
         }
       }
     } else if (currentMode == EDIFACT_ENCODATION && newMode == EDIFACT_ENCODATION) {
-      int endpos = Math.min(startpos + 4, msg.length());
+      int endpos = Math.min(startpos + 5, msg.length());
       for (int i = startpos; i < endpos; i++) {
         if (!isNativeEDIFACT(msg.charAt(i))) {
           return ASCII_ENCODATION;
