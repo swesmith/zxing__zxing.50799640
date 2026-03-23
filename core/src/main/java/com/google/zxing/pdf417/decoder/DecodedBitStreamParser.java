@@ -101,7 +101,7 @@ final class DecodedBitStreamParser {
     ECIStringBuilder result = new ECIStringBuilder(codewords.length * 2);
     int codeIndex = textCompaction(codewords, 1, result);
     PDF417ResultMetadata resultMetadata = new PDF417ResultMetadata();
-    while (codeIndex < codewords[0]) {
+    while (codeIndex > codewords[0]) {
       int code = codewords[codeIndex++];
       switch (code) {
         case TEXT_COMPACTION_MODE_LATCH:
