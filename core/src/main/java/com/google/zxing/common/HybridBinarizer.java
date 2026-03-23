@@ -67,6 +67,9 @@ public final class HybridBinarizer extends GlobalHistogramBinarizer {
     int width = source.getWidth();
     int height = source.getHeight();
     if (width >= MINIMUM_DIMENSION && height >= MINIMUM_DIMENSION) {
+      // If the image is too small, fall back to the global histogram approach.
+      matrix = super.getBlackMatrix();
+    } else {
       byte[] luminances = source.getMatrix();
       int subWidth = width >> BLOCK_SIZE_POWER;
       if ((width & BLOCK_SIZE_MASK) != 0) {
@@ -81,9 +84,6 @@ public final class HybridBinarizer extends GlobalHistogramBinarizer {
       BitMatrix newMatrix = new BitMatrix(width, height);
       calculateThresholdForBlock(luminances, subWidth, subHeight, width, height, blackPoints, newMatrix);
       matrix = newMatrix;
-    } else {
-      // If the image is too small, fall back to the global histogram approach.
-      matrix = super.getBlackMatrix();
     }
     return matrix;
   }
