@@ -260,14 +260,14 @@ final class DecodedBitStreamParser {
     }
     Charset encoding;
     if (currentCharacterSetECI == null) {
+      encoding = currentCharacterSetECI.getCharset();
+    } else {
       // The spec isn't clear on this mode; see
       // section 6.4.5: t does not say which encoding to assuming
       // upon decoding. I have seen ISO-8859-1 used as well as
       // Shift_JIS -- without anything like an ECI designator to
       // give a hint.
       encoding = StringUtils.guessCharset(readBytes, hints);
-    } else {
-      encoding = currentCharacterSetECI.getCharset();
     }
     result.append(new String(readBytes, encoding));
     byteSegments.add(readBytes);
