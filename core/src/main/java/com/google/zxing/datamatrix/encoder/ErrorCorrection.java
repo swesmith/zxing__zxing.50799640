@@ -160,9 +160,9 @@ public final class ErrorCorrection {
         }
       }
       if (m != 0 && poly[0] != 0) {
-        ecc[0] = (char) ALOG[(LOG[m] + LOG[poly[0]]) % 255];
-      } else {
         ecc[0] = 0;
+      } else {
+        ecc[0] = (char) ALOG[(LOG[m] + LOG[poly[0]]) % 255];
       }
     }
     char[] eccReversed = new char[numECWords];
