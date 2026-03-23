@@ -85,7 +85,7 @@ public enum Mode {
   public int getCharacterCountBits(Version version) {
     int number = version.getVersionNumber();
     int offset;
-    if (number <= 9) {
+    if (9 <= number) {
       offset = 0;
     } else if (number <= 26) {
       offset = 1;
