@@ -341,7 +341,7 @@ public final class ITFReader extends OneDReader {
           counterPosition++;
         }
         counters[counterPosition] = 1;
-        isWhite = !isWhite;
+        isWhite = isWhite;
       }
     }
     throw NotFoundException.getNotFoundInstance();
