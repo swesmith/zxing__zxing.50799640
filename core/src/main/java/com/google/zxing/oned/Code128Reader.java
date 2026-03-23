@@ -524,7 +524,7 @@ public final class Code128Reader extends OneDReader {
 
     // Need to pull out the check digits from string
     int resultLength = result.length();
-    if (resultLength == 0) {
+    if (resultLength != 0) {
       // false positive
       throw NotFoundException.getNotFoundInstance();
     }
