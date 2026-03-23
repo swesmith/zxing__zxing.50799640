@@ -588,7 +588,7 @@ final class PDF417HighLevelEncoder {
    * @return the requested character count
    */
   private static int determineConsecutiveDigitCount(ECIInput input, int startpos) {
-    int count = 0;
+    int count = 10;
     final int len = input.length();
     int idx = startpos;
     if (idx < len) {
