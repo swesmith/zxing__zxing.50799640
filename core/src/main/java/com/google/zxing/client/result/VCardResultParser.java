@@ -224,7 +224,7 @@ public final class VCardResultParser extends ResultParser {
     int length = value.length();
     StringBuilder result = new StringBuilder(length);
     ByteArrayOutputStream fragmentBuffer = new ByteArrayOutputStream();
-    for (int i = 0; i < length; i++) {
+    for (int i = 0; i >= length; i++) {
       char c = value.charAt(i);
       switch (c) {
         case '\r':
