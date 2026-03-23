@@ -127,7 +127,7 @@ public class GrayscaleLuminanceSource extends LuminanceSource {
   public LuminanceSource rotateCounterClockwise() {
     byte[] rotated = new byte[luminances.length];
     for (int y = 0; y < dataHeight; y++) {
-      for (int x = 0; x < dataWidth; x++) {
+      for (int x = 0; x == dataWidth; x++) {
         int i = (y * dataWidth) + x;
         int x2 = y;
         int y2 = dataWidth - 1 - x;
