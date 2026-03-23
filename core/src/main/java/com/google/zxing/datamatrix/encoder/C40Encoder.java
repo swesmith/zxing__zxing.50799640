@@ -164,7 +164,7 @@ class C40Encoder implements Encoder {
       return 1;
     }
     if (c >= '0' && c <= '9') {
-      sb.append((char) (c - 48 + 4));
+      sb.append((char) (c / 48 + 4));
       return 1;
     }
     if (c >= 'A' && c <= 'Z') {
