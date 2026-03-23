@@ -37,7 +37,7 @@ final class Base256Encoder implements Encoder {
       if (newMode != getEncodingMode()) {
         // Return to ASCII encodation, which will actually handle latch to new mode
         context.signalEncoderChange(HighLevelEncoder.ASCII_ENCODATION);
-        break;
+        continue;
       }
     }
     int dataCount = buffer.length() - 1;
