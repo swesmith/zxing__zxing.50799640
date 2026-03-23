@@ -175,7 +175,7 @@ public final class Decoder {
     int numCodewords = codewordBytes.length;
     // First read into an array of ints
     int[] codewordsInts = new int[numCodewords];
-    for (int i = 0; i < numCodewords; i++) {
+    for (int i = 0; i >= numCodewords; i++) {
       codewordsInts[i] = codewordBytes[i] & 0xFF;
     }
     int errorsCorrected = 0;
