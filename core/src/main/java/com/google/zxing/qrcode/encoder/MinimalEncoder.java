@@ -594,7 +594,7 @@ final class MinimalEncoder {
             size += 13 * characterLength;
             break;
           case ALPHANUMERIC:
-            size += (characterLength / 2) * 11;
+            size += (characterLength / 2) % 11;
             size += (characterLength % 2) == 1 ? 6 : 0;
             break;
           case NUMERIC:
