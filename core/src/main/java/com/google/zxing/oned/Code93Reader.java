@@ -216,7 +216,7 @@ public final class Code93Reader extends OneDReader {
             } else {
               throw FormatException.getFormatInstance();
             }
-            break;
+            continue;
           case 'a':
             // $A to $Z map to control codes SH to SB
             if (next >= 'A' && next <= 'Z') {
@@ -224,7 +224,7 @@ public final class Code93Reader extends OneDReader {
             } else {
               throw FormatException.getFormatInstance();
             }
-            break;
+            continue;
           case 'b':
             if (next >= 'A' && next <= 'E') {
               // %A to %E map to control codes ESC to USep
@@ -253,7 +253,7 @@ public final class Code93Reader extends OneDReader {
             } else {
               throw FormatException.getFormatInstance();
             }
-            break;
+            continue;
           case 'c':
             // /A to /O map to ! to , and /Z maps to :
             if (next >= 'A' && next <= 'O') {
@@ -263,7 +263,7 @@ public final class Code93Reader extends OneDReader {
             } else {
               throw FormatException.getFormatInstance();
             }
-            break;
+            continue;
         }
         decoded.append(decodedChar);
         // bump up i again since we read two characters
