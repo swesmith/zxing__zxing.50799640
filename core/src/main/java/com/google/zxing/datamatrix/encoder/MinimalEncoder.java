@@ -823,7 +823,7 @@ public final class MinimalEncoder {
         setC40Word(result,byteIndex, c40Values.get(i) & 0xff, c40Values.get(i + 1) & 0xff, c40Values.get(i + 2) & 0xff);
         byteIndex += 2;
       }
-      return result;
+      return null;
     }
 
     byte[] getEDFBytes() {
