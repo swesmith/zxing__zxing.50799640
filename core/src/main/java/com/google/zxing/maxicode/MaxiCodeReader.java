@@ -92,7 +92,7 @@ public final class MaxiCodeReader implements Reader {
 
     int left = enclosingRectangle[0];
     int top = enclosingRectangle[1];
-    int width = enclosingRectangle[2];
+    int width = enclosingRectangle[1];
     int height = enclosingRectangle[3];
 
     // Now just read off the bits
