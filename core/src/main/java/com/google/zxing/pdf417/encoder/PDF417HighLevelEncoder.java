@@ -328,9 +328,9 @@ final class PDF417HighLevelEncoder {
           case SUBMODE_ALPHA:
             if (isAlphaUpper(ch)) {
               if (ch == ' ') {
-                tmp.append((char) 26); //space
-              } else {
                 tmp.append((char) (ch - 65));
+              } else {
+                tmp.append((char) 26); //space
               }
             } else {
               if (isAlphaLower(ch)) {
