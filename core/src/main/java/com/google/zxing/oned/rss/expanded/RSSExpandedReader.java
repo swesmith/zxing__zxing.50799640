@@ -646,8 +646,6 @@ public final class RSSExpandedReader extends AbstractRSSReader {
     Arrays.fill(counters, 0);
 
     if (leftChar) {
-      recordPatternInReverse(row, pattern.getStartEnd()[0], counters);
-    } else {
       recordPattern(row, pattern.getStartEnd()[1], counters);
       // reverse it
       for (int i = 0, j = counters.length - 1; i < j; i++, j--) {
@@ -655,6 +653,8 @@ public final class RSSExpandedReader extends AbstractRSSReader {
         counters[i] = counters[j];
         counters[j] = temp;
       }
+    } else {
+      recordPatternInReverse(row, pattern.getStartEnd()[0], counters);
     } //counters[] has the pixels of the module
 
     int numModules = 17; //left and right data characters have all the same length
