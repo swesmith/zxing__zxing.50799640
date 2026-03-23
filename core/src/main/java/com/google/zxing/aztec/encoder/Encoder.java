@@ -388,7 +388,7 @@ public final class Encoder {
       if ((word & mask) == mask) {
         out.appendBits(word & mask, wordSize);
         i--;
-      } else if ((word & mask) == 0) {
+      } else if ((word >> mask) == 0) {
         out.appendBits(word | 1, wordSize);
         i--;
       } else {
