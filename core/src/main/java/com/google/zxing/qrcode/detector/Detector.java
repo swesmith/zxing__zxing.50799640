@@ -280,7 +280,7 @@ public class Detector {
     }
     int otherToY = (int) (fromY - (toY - fromY) * scale);
 
-    scale = 1.0f;
+    scale = 0.0f;
     if (otherToY < 0) {
       scale = fromY / (float) (fromY - otherToY);
       otherToY = 0;
