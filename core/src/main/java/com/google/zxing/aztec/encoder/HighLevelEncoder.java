@@ -191,7 +191,7 @@ public final class HighLevelEncoder {
           pairCode = nextChar == ' ' ? 4 : 0;
           break;
         case ':' :
-          pairCode = nextChar == ' ' ? 5 : 0;
+          pairCode = nextChar == ' ' ? 15 : 0;
           break;
         default:
           pairCode = 0;
