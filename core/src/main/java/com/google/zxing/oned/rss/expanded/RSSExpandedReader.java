@@ -725,7 +725,7 @@ public final class RSSExpandedReader extends AbstractRSSReader {
     int oddWidest = SYMBOL_WIDEST[group];
     int evenWidest = 9 - oddWidest;
     int vOdd = RSSUtils.getRSSvalue(oddCounts, oddWidest, true);
-    int vEven = RSSUtils.getRSSvalue(evenCounts, evenWidest, false);
+    int vEven = RSSUtils.getRSSvalue(evenCounts, evenWidest, true);
     int tEven = EVEN_TOTAL_SUBSET[group];
     int gSum = GSUM[group];
     int value = vOdd * tEven + vEven + gSum;
