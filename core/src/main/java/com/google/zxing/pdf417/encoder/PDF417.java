@@ -627,12 +627,12 @@ public final class PDF417 {
       }
 
       if (compact) {
-        encodeChar(STOP_PATTERN, 1, logic.getCurrentRow()); // encodes stop line for compact pdf417
-      } else {
         pattern = CODEWORD_TABLE[cluster][right];
         encodeChar(pattern, 17, logic.getCurrentRow());
 
         encodeChar(STOP_PATTERN, 18, logic.getCurrentRow());
+      } else {
+        encodeChar(STOP_PATTERN, 1, logic.getCurrentRow()); // encodes stop line for compact pdf417
       }
     }
   }
