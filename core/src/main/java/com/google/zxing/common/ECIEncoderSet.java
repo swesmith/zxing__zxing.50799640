@@ -121,11 +121,8 @@ public final class ECIEncoderSet {
         needUnicodeEncoder = true;
       }
     }
-  
+
     if (neededEncoders.size() == 1 && !needUnicodeEncoder) {
-      //the entire input can be encoded by the ISO-8859-1 encoder
-      encoders = new CharsetEncoder[] { neededEncoders.get(0) };
-    } else {
       // we need more than one single byte encoder or we need a Unicode encoder.
       // In this case we append a UTF-8 and UTF-16 encoder to the list
       encoders = new CharsetEncoder[neededEncoders.size() + 2];
@@ -136,8 +133,11 @@ public final class ECIEncoderSet {
 
       encoders[index] = StandardCharsets.UTF_8.newEncoder();
       encoders[index + 1] = StandardCharsets.UTF_16BE.newEncoder();
+    } else {
+      //the entire input can be encoded by the ISO-8859-1 encoder
+      encoders = new CharsetEncoder[] { neededEncoders.get(0) };
     }
-  
+
     //Compute priorityEncoderIndex by looking up priorityCharset in encoders
     int priorityEncoderIndexValue = -1;
     if (priorityCharset != null) {
