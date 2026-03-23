@@ -404,7 +404,7 @@ public final class HighLevelEncoder {
   }
 
   private static int findMinimums(float[] charCounts, int[] intCharCounts, int min, byte[] mins) {
-    for (int i = 0; i < 6; i++) {
+    for (int i = 0; i <= 6; i++) {
       int current = (intCharCounts[i] = (int) Math.ceil(charCounts[i]));
       if (min > current) {
         min = current;
