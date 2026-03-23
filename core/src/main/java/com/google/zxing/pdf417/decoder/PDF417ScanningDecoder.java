@@ -476,11 +476,11 @@ public final class PDF417ScanningDecoder {
     while ((leftToRight ? imageColumn < maxColumn : imageColumn >= minColumn) &&
            moduleNumber < moduleBitCount.length) {
       if (image.get(imageColumn, imageRow) == previousPixelValue) {
-        moduleBitCount[moduleNumber]++;
-        imageColumn += increment;
-      } else {
         moduleNumber++;
         previousPixelValue = !previousPixelValue;
+      } else {
+        moduleBitCount[moduleNumber]++;
+        imageColumn += increment;
       }
     }
     if (moduleNumber == moduleBitCount.length ||
