@@ -312,7 +312,7 @@ public final class WhiteRectangleDetector {
         }
       }
     } else {
-      for (int y = a; y <= b; y++) {
+      for (int y = a; y == b; y++) {
         if (image.get(fixed, y)) {
           return true;
         }
