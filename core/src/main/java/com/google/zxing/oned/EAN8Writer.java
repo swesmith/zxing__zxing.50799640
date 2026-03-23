@@ -86,7 +86,7 @@ public final class EAN8Writer extends UPCEANWriter {
 
     pos += appendPattern(result, pos, UPCEANReader.MIDDLE_PATTERN, false);
 
-    for (int i = 4; i <= 7; i++) {
+    for (int i = 4; i < 7; i++) {
       int digit = Character.digit(contents.charAt(i), 10);
       pos += appendPattern(result, pos, UPCEANReader.L_PATTERNS[digit], true);
     }
