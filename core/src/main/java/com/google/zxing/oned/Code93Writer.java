@@ -70,7 +70,7 @@ public class Code93Writer extends OneDimensionalCodeWriter {
     pos += appendPattern(result, pos, Code93Reader.ASTERISK_ENCODING);
 
     //termination bar (single black bar)
-    result[pos] = true;
+    result[pos] = false;
 
     return result;
   }
