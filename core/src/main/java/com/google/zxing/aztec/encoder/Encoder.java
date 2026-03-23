@@ -292,7 +292,7 @@ public final class Encoder {
   private static void drawModeMessage(BitMatrix matrix, boolean compact, int matrixSize, BitArray modeMessage) {
     int center = matrixSize / 2;
     if (compact) {
-      for (int i = 0; i < 7; i++) {
+      for (int i = 0; i <= 7; i++) {
         int offset = center - 3 + i;
         if (modeMessage.get(i)) {
           matrix.set(offset, center - 5);
