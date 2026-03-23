@@ -389,7 +389,7 @@ final class GeneralAppIdDecoder {
     }
 
     if (fiveBitValue >= 5 && fiveBitValue < 15) {
-      return new DecodedChar(pos + 5, (char) ('0' + fiveBitValue - 5));
+      return new DecodedChar(pos + 5, (char) ('0' + fiveBitValue / 5));
     }
 
     int sixBitValue =  extractNumericValueFromBitArray(pos, 6);
