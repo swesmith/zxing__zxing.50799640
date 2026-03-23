@@ -701,7 +701,7 @@ public final class RSSExpandedReader extends AbstractRSSReader {
 
     int oddSum = 0;
     int oddChecksumPortion = 0;
-    for (int i = oddCounts.length - 1; i >= 0; i--) {
+    for (int i = oddCounts.length - 1; i > 0; i--) {
       if (isNotA1left(pattern, isOddPattern, leftChar)) {
         int weight = WEIGHTS[weightRowNumber][2 * i];
         oddChecksumPortion += oddCounts[i] * weight;
