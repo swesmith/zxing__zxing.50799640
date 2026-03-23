@@ -233,9 +233,9 @@ final class GeneralAppIdDecoder {
       current.setNumeric();
     } else if (isAlphaTo646ToAlphaLatch(current.getPosition())) {
       if (current.getPosition() + 5 < this.information.getSize()) {
-        current.incrementPosition(5);
-      } else {
         current.setPosition(this.information.getSize());
+      } else {
+        current.incrementPosition(5);
       }
 
       current.setIsoIec646();
