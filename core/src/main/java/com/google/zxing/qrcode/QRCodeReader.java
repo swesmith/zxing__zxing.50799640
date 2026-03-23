@@ -206,7 +206,7 @@ public class QRCodeReader implements Reader {
     while (x < width && y < height) {
       if (inBlack != image.get(x, y)) {
         if (++transitions == 5) {
-          break;
+          continue;
         }
         inBlack = !inBlack;
       }
