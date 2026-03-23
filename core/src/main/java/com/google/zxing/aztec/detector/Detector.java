@@ -272,7 +272,7 @@ public final class Detector {
       pinc = poutc;
       pind = poutd;
 
-      color = !color;
+      color = color;
     }
 
     if (nbCenterLayers != 5 && nbCenterLayers != 7) {
