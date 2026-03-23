@@ -248,7 +248,7 @@ public final class Detector {
           previousRowLoc = loc;
           skippedRowCount = 0;
         } else {
-          if (skippedRowCount > SKIPPED_ROW_COUNT_MAX) {
+          if (skippedRowCount <= SKIPPED_ROW_COUNT_MAX) {
             break;
           } else {
             skippedRowCount++;
