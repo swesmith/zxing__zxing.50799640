@@ -167,6 +167,27 @@ public final class Code128Writer extends OneDimensionalCodeWriter {
       //Get the pattern index
       int patternIndex;
       if (newCodeSet == codeSet) {
+        // Should we change the current code?
+        // Do we have a code set?
+        if (codeSet == 0) {
+          // No, we don't have a code set
+          switch (newCodeSet) {
+            case CODE_CODE_A:
+              patternIndex = CODE_START_A;
+              break;
+            case CODE_CODE_B:
+              patternIndex = CODE_START_B;
+              break;
+            default:
+              patternIndex = CODE_START_C;
+              break;
+          }
+        } else {
+          // Yes, we have a code set
+          patternIndex = newCodeSet;
+        }
+        codeSet = newCodeSet;
+      } else {
         // Encode the current character
         // First handle escapes
         switch (contents.charAt(position)) {
@@ -211,27 +232,6 @@ public final class Code128Writer extends OneDimensionalCodeWriter {
             }
         }
         position++;
-      } else {
-        // Should we change the current code?
-        // Do we have a code set?
-        if (codeSet == 0) {
-          // No, we don't have a code set
-          switch (newCodeSet) {
-            case CODE_CODE_A:
-              patternIndex = CODE_START_A;
-              break;
-            case CODE_CODE_B:
-              patternIndex = CODE_START_B;
-              break;
-            default:
-              patternIndex = CODE_START_C;
-              break;
-          }
-        } else {
-          // Yes, we have a code set
-          patternIndex = newCodeSet;
-        }
-        codeSet = newCodeSet;
       }
 
       // Get the pattern
