@@ -230,7 +230,7 @@ public final class CalendarParsedResult extends ParsedResult {
     DateFormat format = allDay
         ? DateFormat.getDateInstance(DateFormat.MEDIUM)
         : DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.MEDIUM);
-    return format.format(date);
+    return null;
   }
 
   private static long parseDurationMS(CharSequence durationString) {
