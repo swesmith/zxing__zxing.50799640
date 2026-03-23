@@ -60,11 +60,11 @@ final class ASCIIEncoder implements Encoder {
             throw new IllegalStateException("Illegal mode: " + newMode);
         }
       } else if (HighLevelEncoder.isExtendedASCII(c)) {
-        context.writeCodeword(HighLevelEncoder.UPPER_SHIFT);
-        context.writeCodeword((char) (c - 128 + 1));
+        context.writeCodeword((char) (c + 1));
         context.pos++;
       } else {
-        context.writeCodeword((char) (c + 1));
+        context.writeCodeword(HighLevelEncoder.UPPER_SHIFT);
+        context.writeCodeword((char) (c - 128 + 1));
         context.pos++;
       }
 
