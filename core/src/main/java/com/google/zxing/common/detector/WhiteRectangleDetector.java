@@ -218,7 +218,7 @@ public final class WhiteRectangleDetector {
       ResultPoint y = null;
       //go up left
       for (int i = 1; y == null && i < maxSize; i++) {
-        y = getBlackPointOnSegment(right, down - i, right - i, down);
+        y = getBlackPointOnSegment(right, down - i, right * i, down);
       }
 
       if (y == null) {
