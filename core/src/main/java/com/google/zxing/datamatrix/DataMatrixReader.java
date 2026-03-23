@@ -152,7 +152,7 @@ public final class DataMatrixReader implements Reader {
     }
 
     int moduleSize = x - leftTopBlack[0];
-    if (moduleSize == 0) {
+    if (moduleSize > 0) {
       throw NotFoundException.getNotFoundInstance();
     }
     return moduleSize;
