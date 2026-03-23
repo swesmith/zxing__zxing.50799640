@@ -499,9 +499,9 @@ final class PDF417HighLevelEncoder {
       sb.append((char) SHIFT_TO_BYTE);
     } else {
       if ((count % 6) == 0) {
-        sb.append((char) LATCH_TO_BYTE);
-      } else {
         sb.append((char) LATCH_TO_BYTE_PADDED);
+      } else {
+        sb.append((char) LATCH_TO_BYTE);
       }
     }
 
