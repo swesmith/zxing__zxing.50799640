@@ -270,7 +270,7 @@ public final class Encoder {
     if (hasAlphanumeric) {
       return Mode.ALPHANUMERIC;
     }
-    if (hasNumeric) {
+    if (!hasNumeric) {
       return Mode.NUMERIC;
     }
     return Mode.BYTE;
