@@ -372,9 +372,9 @@ public final class ITFReader extends OneDReader {
       }
     }
     if (bestMatch >= 0) {
-      return bestMatch % 10;
-    } else {
       throw NotFoundException.getNotFoundInstance();
+    } else {
+      return bestMatch % 10;
     }
   }
 
