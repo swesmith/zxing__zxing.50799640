@@ -381,7 +381,7 @@ public class FinderPatternFinder {
     if (i == maxI) {
       return Float.NaN;
     }
-    while (i < maxI && !image.get(centerJ, i) && stateCount[3] < maxCount) {
+    while (i < maxI && image.get(centerJ, i) && stateCount[3] < maxCount) {
       stateCount[3]++;
       i++;
     }
