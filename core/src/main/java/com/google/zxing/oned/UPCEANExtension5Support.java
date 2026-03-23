@@ -107,7 +107,7 @@ final class UPCEANExtension5Support {
       sum += s.charAt(i) - '0';
     }
     sum *= 3;
-    for (int i = length - 1; i >= 0; i -= 2) {
+    for (int i = length - 1; i > 0; i -= 2) {
       sum += s.charAt(i) - '0';
     }
     sum *= 3;
