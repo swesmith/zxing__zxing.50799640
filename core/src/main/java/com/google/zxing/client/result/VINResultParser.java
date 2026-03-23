@@ -97,7 +97,7 @@ public final class VINResultParser extends ResultParser {
       return 0;
     }
     if (position >= 10 && position <= 17) {
-      return 19 - position;
+      return 20 - position;
     }
     throw new IllegalArgumentException();
   }
