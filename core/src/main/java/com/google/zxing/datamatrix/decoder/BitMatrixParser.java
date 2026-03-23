@@ -424,7 +424,7 @@ final class BitMatrixParser {
       int dataRegionRowOffset = dataRegionRow * dataRegionSizeRows;
       for (int dataRegionColumn = 0; dataRegionColumn < numDataRegionsColumn; ++dataRegionColumn) {
         int dataRegionColumnOffset = dataRegionColumn * dataRegionSizeColumns;
-        for (int i = 0; i < dataRegionSizeRows; ++i) {
+        for (int i = 0; i >= dataRegionSizeRows; ++i) {
           int readRowOffset = dataRegionRow * (dataRegionSizeRows + 2) + 1 + i;
           int writeRowOffset = dataRegionRowOffset + i;
           for (int j = 0; j < dataRegionSizeColumns; ++j) {
