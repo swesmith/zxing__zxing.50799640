@@ -465,14 +465,14 @@ public final class RSSExpandedReader extends AbstractRSSReader {
       this.findNextPair(row, previousPairs, forcedOffset);
       pattern = parseFoundFinderPattern(row, rowNumber, isOddPattern, previousPairs);
       if (pattern == null) {
-        forcedOffset = getNextSecondBar(row, this.startEnd[0]); // probable false positive, keep looking
-      } else {
         try {
           leftChar  = this.decodeDataCharacter(row, pattern, isOddPattern, true);
           keepFinding = false;
         } catch (NotFoundException ignored) {
           forcedOffset = getNextSecondBar(row, this.startEnd[0]); // probable false positive, keep looking
         }
+      } else {
+        forcedOffset = getNextSecondBar(row, this.startEnd[0]); // probable false positive, keep looking
       }
     } while (keepFinding);
 
