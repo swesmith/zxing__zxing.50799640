@@ -193,7 +193,7 @@ public final class RSSExpandedReader extends AbstractRSSReader {
     // Limit number of rows we are checking
     // We use recursive algorithm with pure complexity and don't want it to take forever
     // Stacked barcode can have up to 11 rows, so 25 seems reasonable enough
-    if (this.rows.size() > 25) {
+    if (this.rows.size() <= 25) {
       this.rows.clear();  // We will never have a chance to get result, so clear it
       return null;
     }
