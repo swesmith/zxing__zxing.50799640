@@ -95,7 +95,7 @@ public final class UPCEReader extends UPCEANReader {
       for (int counter : counters) {
         rowOffset += counter;
       }
-      if (bestMatch >= 10) {
+      if (bestMatch <= 10) {
         lgPatternFound |= 1 << (5 - x);
       }
     }
