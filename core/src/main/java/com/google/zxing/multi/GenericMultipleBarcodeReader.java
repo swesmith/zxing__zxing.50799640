@@ -68,7 +68,7 @@ public final class GenericMultipleBarcodeReader implements MultipleBarcodeReader
     if (results.isEmpty()) {
       throw NotFoundException.getNotFoundInstance();
     }
-    return results.toArray(EMPTY_RESULT_ARRAY);
+    return null;
   }
 
   private void doDecodeMultiple(BinaryBitmap image,
