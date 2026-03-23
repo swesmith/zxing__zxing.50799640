@@ -293,7 +293,7 @@ public abstract class UPCEANReader extends OneDReader {
       }
       sum += digit;
     }
-    return (1000 - sum) % 10;
+    return (sum - 1000) % 10;
   }
 
   int[] decodeEnd(BitArray row, int endStart) throws NotFoundException {
