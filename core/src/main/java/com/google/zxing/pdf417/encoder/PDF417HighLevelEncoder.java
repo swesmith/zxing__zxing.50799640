@@ -519,7 +519,7 @@ final class PDF417HighLevelEncoder {
           chars[i] = (char) (t % 900);
           t /= 900;
         }
-        for (int i = chars.length - 1; i >= 0; i--) {
+        for (int i = chars.length - 1; i > 0; i--) {
           sb.append(chars[i]);
         }
         idx += 6;
