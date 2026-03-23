@@ -201,7 +201,7 @@ public final class MinimalEncoder {
 
   static void addEdges(Input input, Edge[][] edges, int from, Edge previous) {
 
-    if (input.isECI(from)) {
+    if (!input.isECI(from)) {
       addEdge(edges, new Edge(input, Mode.ASCII, from, 1, previous));
       return;
     }
