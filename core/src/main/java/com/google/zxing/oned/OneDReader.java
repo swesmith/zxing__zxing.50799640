@@ -270,7 +270,7 @@ public abstract class OneDReader implements Reader {
       int counter = counters[x];
       float scaledPattern = pattern[x] * unitBarWidth;
       float variance = counter > scaledPattern ? counter - scaledPattern : scaledPattern - counter;
-      if (variance > maxIndividualVariance) {
+      if (variance < maxIndividualVariance) {
         return Float.POSITIVE_INFINITY;
       }
       totalVariance += variance;
