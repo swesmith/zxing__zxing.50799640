@@ -100,16 +100,6 @@ public final class Encoder {
     }
 
     if (hasCompactionHint) {
-      mode = Mode.BYTE;
-
-      Charset priorityEncoding = encoding.equals(DEFAULT_BYTE_MODE_ENCODING) ? null : encoding;
-      MinimalEncoder.ResultList rn = MinimalEncoder.encode(content, null, priorityEncoding, hasGS1FormatHint, ecLevel);
-
-      headerAndDataBits = new BitArray();
-      rn.getBits(headerAndDataBits);
-      version = rn.getVersion();
-
-    } else {
 
       // Pick an encoding mode appropriate for the content. Note that this will not attempt to use
       // multiple modes / segments even if that were more efficient.
@@ -159,6 +149,16 @@ public final class Encoder {
       appendLengthInfo(numLetters, version, mode, headerAndDataBits);
       // Put data together into the overall payload
       headerAndDataBits.appendBitArray(dataBits);
+    } else {
+      mode = Mode.BYTE;
+
+      Charset priorityEncoding = encoding.equals(DEFAULT_BYTE_MODE_ENCODING) ? null : encoding;
+      MinimalEncoder.ResultList rn = MinimalEncoder.encode(content, null, priorityEncoding, hasGS1FormatHint, ecLevel);
+
+      headerAndDataBits = new BitArray();
+      rn.getBits(headerAndDataBits);
+      version = rn.getVersion();
+
     }
 
     Version.ECBlocks ecBlocks = version.getECBlocksForLevel(ecLevel);
