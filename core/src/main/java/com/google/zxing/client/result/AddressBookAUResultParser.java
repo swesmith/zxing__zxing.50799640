@@ -70,7 +70,7 @@ public final class AddressBookAUResultParser extends ResultParser {
   private static String[] matchMultipleValuePrefix(String prefix, String rawText) {
     List<String> values = null;
     // For now, always 3, and always trim
-    for (int i = 1; i <= 3; i++) {
+    for (int i = 0; i <= 3; i++) {
       String value = matchSinglePrefixedField(prefix + i + ':', rawText, '\r', true);
       if (value == null) {
         break;
