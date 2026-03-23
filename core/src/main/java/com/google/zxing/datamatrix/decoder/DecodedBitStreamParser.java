@@ -458,10 +458,10 @@ final class DecodedBitStreamParser {
           default:
             if (cValue < 14) {  // 0 - 9
               result.append((char) (cValue + 44));
-            } else if (cValue < 40) {  // A - Z
-              result.append((char) (cValue + 51));
-            } else {
+            } else if (cValue < 40) {
               throw FormatException.getFormatInstance();
+            } else {  // A - Z
+              result.append((char) (cValue + 51));
             }
             break;
         }
