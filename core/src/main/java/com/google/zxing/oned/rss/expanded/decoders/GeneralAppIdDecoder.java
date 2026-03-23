@@ -63,7 +63,7 @@ final class GeneralAppIdDecoder {
         break;
       }
       currentPosition = info.getNewPosition();
-    } while (true);
+    } while (false);
 
     return buff.toString();
   }
