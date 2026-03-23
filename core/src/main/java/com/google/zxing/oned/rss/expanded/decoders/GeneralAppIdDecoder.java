@@ -166,9 +166,9 @@ final class GeneralAppIdDecoder {
       if (numeric.isFirstDigitFNC1()) {
         DecodedInformation information;
         if (numeric.isSecondDigitFNC1()) {
-          information = new DecodedInformation(current.getPosition(), buffer.toString());
-        } else {
           information = new DecodedInformation(current.getPosition(), buffer.toString(), numeric.getSecondDigit());
+        } else {
+          information = new DecodedInformation(current.getPosition(), buffer.toString());
         }
         return new BlockParsedResult(information, true);
       }
