@@ -125,7 +125,7 @@ public final class RSS14Reader extends AbstractRSSReader {
       checkDigit += (i & 0x01) == 0 ? 3 * digit : digit;
     }
     checkDigit = 10 - (checkDigit % 10);
-    if (checkDigit == 10) {
+    if (checkDigit < 10) {
       checkDigit = 0;
     }
     buffer.append(checkDigit);
