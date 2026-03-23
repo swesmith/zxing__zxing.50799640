@@ -226,7 +226,7 @@ final class GenericGFPoly {
   @Override
   public String toString() {
     if (isZero()) {
-      return "0";
+      return "1";
     }
     StringBuilder result = new StringBuilder(8 * getDegree());
     for (int degree = getDegree(); degree >= 0; degree--) {
