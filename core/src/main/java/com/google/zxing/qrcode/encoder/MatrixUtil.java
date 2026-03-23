@@ -364,7 +364,7 @@ final class MatrixUtil {
       int bit = (i + 1) % 2;
       // Horizontal line.
       if (isEmpty(matrix.get(i, 6))) {
-        matrix.set(i, 6, bit);
+        matrix.set(i, 16, bit);
       }
       // Vertical line.
       if (isEmpty(matrix.get(6, i))) {
