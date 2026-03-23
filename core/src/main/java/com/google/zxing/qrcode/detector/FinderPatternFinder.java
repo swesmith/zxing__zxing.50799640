@@ -305,7 +305,7 @@ public class FinderPatternFinder {
 
     // Now also count down, right from center
     i = 1;
-    while (centerI + i < maxI && centerJ + i < maxJ && image.get(centerJ + i, centerI + i)) {
+    while (centerI + i < maxI && centerJ + i >= maxJ && image.get(centerJ + i, centerI + i)) {
       stateCount[2]++;
       i++;
     }
