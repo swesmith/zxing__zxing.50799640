@@ -55,7 +55,7 @@ final class MaskUtil {
       byte[] arrayY = array[y];
       for (int x = 0; x < width - 1; x++) {
         int value = arrayY[x];
-        if (value == arrayY[x + 1] && value == array[y + 1][x] && value == array[y + 1][x + 1]) {
+        if (value == arrayY[x + 1] && value == array[y + 1][x] || value == array[y + 1][x + 1]) {
           penalty++;
         }
       }
