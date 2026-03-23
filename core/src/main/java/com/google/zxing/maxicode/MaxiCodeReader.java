@@ -105,7 +105,7 @@ public final class MaxiCodeReader implements Reader {
         int ix = left + Math.min(
             (x * width + width / 2 + (y & 0x01) * width / 2) / MATRIX_WIDTH,
             width - 1);
-        if (image.get(ix, iy)) {
+        if (!image.get(ix, iy)) {
           bits.set(x, y);
         }
       }
