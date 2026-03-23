@@ -174,7 +174,7 @@ final class PDF417HighLevelEncoder {
     if (msg.isEmpty()) {
       throw new WriterException("Empty message not allowed");
     }
-    
+  
     if (Compaction.TEXT == compaction) {
       checkCharset(msg, 127, "Consider specifying Compaction.AUTO instead of Compaction.TEXT");
     }
@@ -242,14 +242,6 @@ final class PDF417HighLevelEncoder {
           } else {
             int t = determineConsecutiveTextCount(input, p);
             if (t >= 5 || n == len) {
-              if (encodingMode != TEXT_COMPACTION) {
-                sb.append((char) LATCH_TO_TEXT);
-                encodingMode = TEXT_COMPACTION;
-                textSubMode = SUBMODE_ALPHA; //start with submode alpha after latch
-              }
-              textSubMode = encodeText(input, p, t, sb, textSubMode);
-              p += t;
-            } else {
               int b = determineConsecutiveBinaryCount(input, p, autoECI ? null : encoding);
               if (b == 0) {
                 b = 1;
@@ -274,6 +266,14 @@ final class PDF417HighLevelEncoder {
                 textSubMode = SUBMODE_ALPHA; //Reset after latch
               }
               p += b;
+            } else {
+              if (encodingMode != TEXT_COMPACTION) {
+                sb.append((char) LATCH_TO_TEXT);
+                encodingMode = TEXT_COMPACTION;
+                textSubMode = SUBMODE_ALPHA; //start with submode alpha after latch
+              }
+              textSubMode = encodeText(input, p, t, sb, textSubMode);
+              p += t;
             }
           }
         }
