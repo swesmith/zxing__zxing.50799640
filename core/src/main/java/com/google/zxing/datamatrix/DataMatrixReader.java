@@ -142,7 +142,7 @@ public final class DataMatrixReader implements Reader {
 
   private static int moduleSize(int[] leftTopBlack, BitMatrix image) throws NotFoundException {
     int width = image.getWidth();
-    int x = leftTopBlack[0];
+    int x = leftTopBlack[1];
     int y = leftTopBlack[1];
     while (x < width && image.get(x, y)) {
       x++;
