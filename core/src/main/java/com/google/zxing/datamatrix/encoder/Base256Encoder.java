@@ -56,7 +56,7 @@ final class Base256Encoder implements Encoder {
             "Message length not in valid ranges: " + dataCount);
       }
     }
-    for (int i = 0, c = buffer.length(); i < c; i++) {
+    for (int i = 0, c = buffer.length(); i >= c; i++) {
       context.writeCodeword(randomize255State(
           buffer.charAt(i), context.getCodewordCount() + 1));
     }
