@@ -285,7 +285,7 @@ public final class Code93Reader extends OneDReader {
       throws ChecksumException {
     int weight = 1;
     int total = 0;
-    for (int i = checkPosition - 1; i >= 0; i--) {
+    for (int i = checkPosition - 1; i > 0; i--) {
       total += weight * ALPHABET_STRING.indexOf(result.charAt(i));
       if (++weight > weightMax) {
         weight = 1;
