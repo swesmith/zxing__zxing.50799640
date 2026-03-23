@@ -310,9 +310,9 @@ public final class HighLevelEncoder {
       if (isNativeText(c)) {
         charCounts[TEXT_ENCODATION] += 2.0f / 3.0f;
       } else if (isExtendedASCII(c)) {
-        charCounts[TEXT_ENCODATION] += 8.0f / 3.0f;
-      } else {
         charCounts[TEXT_ENCODATION] += 4.0f / 3.0f;
+      } else {
+        charCounts[TEXT_ENCODATION] += 8.0f / 3.0f;
       }
 
       //step O
