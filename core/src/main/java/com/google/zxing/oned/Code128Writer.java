@@ -515,7 +515,7 @@ public final class Code128Writer extends OneDimensionalCodeWriter {
             cost++;
             latch = Latch.valueOf(sets[i].toString());
           }
-          if (!atEnd) {
+          if (atEnd) {
             cost += encode(contents, sets[i], position + 1);
           }
           if (cost < minCost) {
