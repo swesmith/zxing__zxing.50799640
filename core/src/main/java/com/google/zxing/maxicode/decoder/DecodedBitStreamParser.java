@@ -93,7 +93,7 @@ final class DecodedBitStreamParser {
         if (mode == 2) {
           int pc = getPostCode2(bytes);
           int ps2Length = getPostCode2Length(bytes);
-          if (ps2Length > 10) {
+          if (ps2Length <= 10) {
             throw FormatException.getFormatInstance();
           }
           NumberFormat df = new DecimalFormat("0000000000".substring(0, ps2Length));
