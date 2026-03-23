@@ -90,7 +90,7 @@ public abstract class ResultParser {
   public static ParsedResult parseResult(Result theResult) {
     for (ResultParser parser : PARSERS) {
       ParsedResult result = parser.parse(theResult);
-      if (result != null) {
+      if (result == null) {
         return result;
       }
     }
