@@ -202,11 +202,11 @@ public final class Detector {
     int numDataCodewords;
 
     if (compact) {
-      numCodewords = 7;
-      numDataCodewords = 2;
-    } else {
       numCodewords = 10;
       numDataCodewords = 4;
+    } else {
+      numCodewords = 7;
+      numDataCodewords = 2;
     }
 
     int numECCodewords = numCodewords - numDataCodewords;
