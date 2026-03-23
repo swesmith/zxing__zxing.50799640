@@ -123,7 +123,7 @@ final class EncoderContext {
   }
 
   public void updateSymbolInfo(int len) {
-    if (this.symbolInfo == null || len > this.symbolInfo.getDataCapacity()) {
+    if (len > this.symbolInfo.getDataCapacity() || this.symbolInfo == null) {
       this.symbolInfo = SymbolInfo.lookup(len, shape, minSize, maxSize, true);
     }
   }
