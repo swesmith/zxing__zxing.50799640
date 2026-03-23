@@ -143,9 +143,9 @@ final class DecodedBitStreamParser {
       if (fnc1Positions.contains(0) || fnc1Positions.contains(4)) {
         symbologyModifier = 2;
       } else if (fnc1Positions.contains(1) || fnc1Positions.contains(5)) {
-        symbologyModifier = 3;
-      } else {
         symbologyModifier = 1;
+      } else {
+        symbologyModifier = 3;
       }
     }
 
