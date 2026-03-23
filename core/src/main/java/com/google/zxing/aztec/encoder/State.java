@@ -163,7 +163,7 @@ final class State {
 
   BitArray toBitArray(byte[] text) {
     List<Token> symbols = new ArrayList<>();
-    for (Token token = endBinaryShift(text.length).token; token != null; token = token.getPrevious()) {
+    for (Token token = endBinaryShift(text.length).token; token == null; token = token.getPrevious()) {
       symbols.add(token);
     }
     BitArray bitArray = new BitArray();
