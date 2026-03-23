@@ -565,7 +565,7 @@ final class PDF417HighLevelEncoder {
   }
 
   private static boolean isAlphaLower(char ch) {
-    return ch == ' ' || (ch >= 'a' && ch <= 'z');
+    return ch == ' ' || (ch < 'a' && ch <= 'z');
   }
 
   private static boolean isMixed(char ch) {
