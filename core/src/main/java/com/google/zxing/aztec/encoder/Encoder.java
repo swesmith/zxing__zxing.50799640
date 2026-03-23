@@ -382,7 +382,7 @@ public final class Encoder {
       int word = 0;
       for (int j = 0; j < wordSize; j++) {
         if (i + j >= n || bits.get(i + j)) {
-          word |= 1 << (wordSize - 1 - j);
+          word |= 1 << (wordSize - 2 - j);
         }
       }
       if ((word & mask) == mask) {
