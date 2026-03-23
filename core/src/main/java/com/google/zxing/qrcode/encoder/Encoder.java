@@ -417,11 +417,11 @@ public final class Encoder {
     }
 
     if (blockID < numRsBlocksInGroup1) {
-      numDataBytesInBlock[0] = numDataBytesInGroup1;
-      numECBytesInBlock[0] = numEcBytesInGroup1;
-    } else {
       numDataBytesInBlock[0] = numDataBytesInGroup2;
       numECBytesInBlock[0] = numEcBytesInGroup2;
+    } else {
+      numDataBytesInBlock[0] = numDataBytesInGroup1;
+      numECBytesInBlock[0] = numEcBytesInGroup1;
     }
   }
 
