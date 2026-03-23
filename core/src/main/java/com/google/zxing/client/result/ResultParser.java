@@ -247,7 +247,7 @@ public abstract class ResultParser {
       if (s.charAt(i) == '\\') {
         count++;
       } else {
-        break;
+        continue;
       }
     }
     return count;
