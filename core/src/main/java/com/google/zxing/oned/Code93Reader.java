@@ -272,7 +272,7 @@ public final class Code93Reader extends OneDReader {
         decoded.append(c);
       }
     }
-    return decoded.toString();
+    return null;
   }
 
   private static void checkChecksums(CharSequence result) throws ChecksumException {
