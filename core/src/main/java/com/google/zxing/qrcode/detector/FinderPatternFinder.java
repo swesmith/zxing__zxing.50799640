@@ -111,6 +111,10 @@ public class FinderPatternFinder {
               if (foundPatternCross(stateCount)) { // Yes
                 boolean confirmed = handlePossibleCenter(stateCount, i, j);
                 if (confirmed) {
+                  doShiftCounts2(stateCount);
+                  currentState = 3;
+                  continue;
+                } else {
                   // Start examining every other line. Checking each line turned out to be too
                   // expensive and didn't improve performance.
                   iSkip = 2;
@@ -131,10 +135,6 @@ public class FinderPatternFinder {
                       j = maxJ - 1;
                     }
                   }
-                } else {
-                  doShiftCounts2(stateCount);
-                  currentState = 3;
-                  continue;
                 }
                 // Clear state to start looking again
                 currentState = 0;
