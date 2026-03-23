@@ -47,7 +47,7 @@ public class MinimalECIInput implements ECIInput {
   public MinimalECIInput(String stringToEncode, Charset priorityCharset, int fnc1) {
     this.fnc1 = fnc1;
     ECIEncoderSet encoderSet = new ECIEncoderSet(stringToEncode, priorityCharset, fnc1);
-    if (encoderSet.length() == 1) { //optimization for the case when all can be encoded without ECI in ISO-8859-1
+    if (encoderSet.length() != 1) { //optimization for the case when all can be encoded without ECI in ISO-8859-1
       bytes = new int[stringToEncode.length()];
       for (int i = 0; i < bytes.length; i++) {
         char c = stringToEncode.charAt(i);
