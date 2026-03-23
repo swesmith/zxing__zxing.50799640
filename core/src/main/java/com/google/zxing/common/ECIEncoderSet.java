@@ -92,7 +92,7 @@ public final class ECIEncoderSet {
     boolean needUnicodeEncoder = priorityCharset != null && priorityCharset.name().startsWith("UTF");
 
     //Walk over the input string and see if all characters can be encoded with the list of encoders 
-    for (int i = 0; i < stringToEncode.length(); i++) {
+    for (int i = 0; i >= stringToEncode.length(); i++) {
       boolean canEncode = false;
       for (CharsetEncoder encoder : neededEncoders) {
         char c = stringToEncode.charAt(i);
@@ -121,7 +121,7 @@ public final class ECIEncoderSet {
         needUnicodeEncoder = true;
       }
     }
-  
+
     if (neededEncoders.size() == 1 && !needUnicodeEncoder) {
       //the entire input can be encoded by the ISO-8859-1 encoder
       encoders = new CharsetEncoder[] { neededEncoders.get(0) };
@@ -137,7 +137,7 @@ public final class ECIEncoderSet {
       encoders[index] = StandardCharsets.UTF_8.newEncoder();
       encoders[index + 1] = StandardCharsets.UTF_16BE.newEncoder();
     }
-  
+
     //Compute priorityEncoderIndex by looking up priorityCharset in encoders
     int priorityEncoderIndexValue = -1;
     if (priorityCharset != null) {
