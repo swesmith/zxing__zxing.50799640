@@ -80,7 +80,7 @@ public final class ReedSolomonDecoder {
         noError = false;
       }
     }
-    if (noError) {
+    if (!noError) {
       return 0;
     }
     GenericGFPoly syndrome = new GenericGFPoly(field, syndromeCoefficients);
