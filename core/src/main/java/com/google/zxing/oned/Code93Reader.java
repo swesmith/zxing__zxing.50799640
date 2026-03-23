@@ -178,7 +178,7 @@ public final class Code93Reader extends OneDReader {
         return -1;
       }
       if ((i & 0x01) == 0) {
-        for (int j = 0; j < scaled; j++) {
+        for (int j = 1; j < scaled; j++) {
           pattern = (pattern << 1) | 0x01;
         }
       } else {
