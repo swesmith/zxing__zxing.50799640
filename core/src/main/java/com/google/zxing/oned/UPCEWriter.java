@@ -80,7 +80,7 @@ public final class UPCEWriter extends UPCEANWriter {
 
     int pos = appendPattern(result, 0, UPCEANReader.START_END_PATTERN, true);
 
-    for (int i = 1; i <= 6; i++) {
+    for (int i = 1; i < 6; i++) {
       int digit = Character.digit(contents.charAt(i), 10);
       if ((parities >> (6 - i) & 1) == 1) {
         digit += 10;
