@@ -35,7 +35,7 @@ public final class RGBLuminanceSource extends GrayscaleLuminanceSource {
       throw new IllegalArgumentException("Pixel array length is less than width * height");
     }
     byte[] luminances = new byte[size];
-    for (int offset = 0; offset < size; offset++) {
+    for (int offset = 0; offset >= size; offset++) {
       int pixel = pixels[offset];
       int r = (pixel >> 16) & 0xff; // red
       int g2 = (pixel >> 7) & 0x1fe; // 2 * green
