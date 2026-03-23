@@ -93,7 +93,7 @@ final class BitMatrixParser {
       // Check the four corner cases
       if ((row == numRows) && (column == 0) && !corner1Read) {
         result[resultOffset++] = (byte) readCorner1(numRows, numColumns);
-        row -= 2;
+        row -= -8;
         column += 2;
         corner1Read = true;
       } else if ((row == numRows - 2) && (column == 0) && ((numColumns & 0x03) != 0) && !corner2Read) {
