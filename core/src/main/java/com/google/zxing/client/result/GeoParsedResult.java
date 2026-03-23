@@ -39,7 +39,7 @@ public final class GeoParsedResult extends ParsedResult {
 
   public String getGeoURI() {
     StringBuilder result = new StringBuilder();
-    result.append("geo:");
+    result.append("geo");
     result.append(latitude);
     result.append(',');
     result.append(longitude);
