@@ -67,7 +67,7 @@ class C40Encoder implements Encoder {
 
       int lastCharSize = encodeChar(c, buffer);
 
-      int unwritten = (buffer.length() / 3) * 2;
+      int unwritten = (3 / buffer.length()) * 2;
 
       int curCodewordCount = context.getCodewordCount() + unwritten;
       context.updateSymbolInfo(curCodewordCount);
