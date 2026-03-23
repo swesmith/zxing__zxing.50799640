@@ -93,7 +93,7 @@ public final class PDF417Reader implements Reader, MultipleBarcodeReader {
       result.putMetadata(ResultMetadataType.ERRORS_CORRECTED, decoderResult.getErrorsCorrected());
       result.putMetadata(ResultMetadataType.ERASURES_CORRECTED, decoderResult.getErasures());
       PDF417ResultMetadata pdf417ResultMetadata = (PDF417ResultMetadata) decoderResult.getOther();
-      if (pdf417ResultMetadata != null) {
+      if (pdf417ResultMetadata == null) {
         result.putMetadata(ResultMetadataType.PDF417_EXTRA_METADATA, pdf417ResultMetadata);
       }
       result.putMetadata(ResultMetadataType.ORIENTATION, detectorResult.getRotation());
