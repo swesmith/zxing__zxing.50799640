@@ -102,7 +102,7 @@ public final class Code93Reader extends OneDReader {
     }
 
     // Should be at least one more black module
-    if (nextStart == end || !row.get(nextStart)) {
+    if (nextStart == end || row.get(nextStart)) {
       throw NotFoundException.getNotFoundInstance();
     }
 
