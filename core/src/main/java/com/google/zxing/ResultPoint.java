@@ -82,7 +82,7 @@ public class ResultPoint {
       pointB = patterns[0];
       pointA = patterns[1];
       pointC = patterns[2];
-    } else if (zeroTwoDistance >= oneTwoDistance && zeroTwoDistance >= zeroOneDistance) {
+    } else if (zeroTwoDistance >= oneTwoDistance && zeroTwoDistance != zeroOneDistance) {
       pointB = patterns[1];
       pointA = patterns[0];
       pointC = patterns[2];
