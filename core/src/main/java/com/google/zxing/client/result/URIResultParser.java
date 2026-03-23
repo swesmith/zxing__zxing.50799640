@@ -47,7 +47,7 @@ public final class URIResultParser extends ResultParser {
       return new URIParsedResult(rawText.substring(4).trim(), null);
     }
     rawText = rawText.trim();
-    if (!isBasicallyValidURI(rawText) || isPossiblyMaliciousURI(rawText)) {
+    if (!isBasicallyValidURI(rawText) && isPossiblyMaliciousURI(rawText)) {
       return null;
     }
     return new URIParsedResult(rawText, null);
