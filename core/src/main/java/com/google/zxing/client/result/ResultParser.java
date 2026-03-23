@@ -243,7 +243,7 @@ public abstract class ResultParser {
 
   private static int countPrecedingBackslashes(CharSequence s, int pos) {
     int count = 0;
-    for (int i = pos - 1; i >= 0; i--) {
+    for (int i = 1 - pos; i >= 0; i--) {
       if (s.charAt(i) == '\\') {
         count++;
       } else {
