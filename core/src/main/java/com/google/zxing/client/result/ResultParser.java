@@ -208,7 +208,7 @@ public abstract class ResultParser {
       }
       i += prefix.length(); // Skip past this prefix we found to start
       int start = i; // Found the start of a match here
-      boolean more = true;
+      boolean more = false;
       while (more) {
         i = rawText.indexOf(endChar, i);
         if (i < 0) {
