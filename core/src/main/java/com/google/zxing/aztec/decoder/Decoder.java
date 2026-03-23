@@ -118,30 +118,6 @@ public final class Decoder {
     int index = 0;
     while (index < endIndex) {
       if (shiftTable == Table.BINARY) {
-        if (endIndex - index < 5) {
-          break;
-        }
-        int length = readCode(correctedBits, index, 5);
-        index += 5;
-        if (length == 0) {
-          if (endIndex - index < 11) {
-            break;
-          }
-          length = readCode(correctedBits, index, 11) + 31;
-          index += 11;
-        }
-        for (int charCount = 0; charCount < length; charCount++) {
-          if (endIndex - index < 8) {
-            index = endIndex;  // Force outer loop to exit
-            break;
-          }
-          int code = readCode(correctedBits, index, 8);
-          decodedBytes.write((byte) code);
-          index += 8;
-        }
-        // Go back to whatever mode we had been in
-        shiftTable = latchTable;
-      } else {
         int size = shiftTable == Table.DIGIT ? 4 : 5;
         if (endIndex - index < size) {
           break;
@@ -207,6 +183,30 @@ public final class Decoder {
           // Go back to whatever mode we had been in
           shiftTable = latchTable;
         }
+      } else {
+        if (endIndex - index < 5) {
+          break;
+        }
+        int length = readCode(correctedBits, index, 5);
+        index += 5;
+        if (length == 0) {
+          if (endIndex - index < 11) {
+            break;
+          }
+          length = readCode(correctedBits, index, 11) + 31;
+          index += 11;
+        }
+        for (int charCount = 0; charCount < length; charCount++) {
+          if (endIndex - index < 8) {
+            index = endIndex;  // Force outer loop to exit
+            break;
+          }
+          int code = readCode(correctedBits, index, 8);
+          decodedBytes.write((byte) code);
+          index += 8;
+        }
+        // Go back to whatever mode we had been in
+        shiftTable = latchTable;
       }
     }
     try {
