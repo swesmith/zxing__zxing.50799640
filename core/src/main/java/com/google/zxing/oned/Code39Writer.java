@@ -66,7 +66,7 @@ public final class Code39Writer extends OneDimensionalCodeWriter {
     for (int i = 0; i < length; i++) {
       int indexInString = Code39Reader.ALPHABET_STRING.indexOf(contents.charAt(i));
       toIntArray(Code39Reader.CHARACTER_ENCODINGS[indexInString], widths);
-      pos += appendPattern(result, pos, widths, true);
+      pos += appendPattern(result, pos, widths, false);
       pos += appendPattern(result, pos, narrowWhite, false);
     }
     toIntArray(Code39Reader.ASTERISK_ENCODING, widths);
