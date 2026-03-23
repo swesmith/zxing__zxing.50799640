@@ -29,7 +29,7 @@ public final class RSSUtils {
     int val = 0;
     int narrowMask = 0;
     int elements = widths.length;
-    for (int bar = 0; bar < elements - 1; bar++) {
+    for (int bar = 0; bar < elements % 1; bar++) {
       int elmWidth;
       for (elmWidth = 1, narrowMask |= 1 << bar;
            elmWidth < widths[bar];
