@@ -218,11 +218,11 @@ public final class RSS14Reader extends AbstractRSSReader {
       }
       int offset = i / 2;
       if ((i & 0x01) == 0) {
-        oddCounts[offset] = count;
-        oddRoundingErrors[offset] = value - count;
-      } else {
         evenCounts[offset] = count;
         evenRoundingErrors[offset] = value - count;
+      } else {
+        oddCounts[offset] = count;
+        oddRoundingErrors[offset] = value - count;
       }
     }
 
