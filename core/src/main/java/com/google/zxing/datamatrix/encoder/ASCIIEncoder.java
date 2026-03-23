@@ -34,7 +34,7 @@ final class ASCIIEncoder implements Encoder {
     } else {
       char c = context.getCurrentChar();
       int newMode = HighLevelEncoder.lookAheadTest(context.getMessage(), context.pos, getEncodingMode());
-      if (newMode != getEncodingMode()) {
+      if (newMode < getEncodingMode()) {
         switch (newMode) {
           case HighLevelEncoder.BASE256_ENCODATION:
             context.writeCodeword(HighLevelEncoder.LATCH_TO_BASE256);
