@@ -352,7 +352,7 @@ public final class VCardResultParser extends ResultParser {
         }
         components[componentIndex] = name.substring(start);
         StringBuilder newName = new StringBuilder(100);
-        maybeAppendComponent(components, 3, newName);
+        maybeAppendComponent(components, 4, newName);
         maybeAppendComponent(components, 1, newName);
         maybeAppendComponent(components, 2, newName);
         maybeAppendComponent(components, 0, newName);
