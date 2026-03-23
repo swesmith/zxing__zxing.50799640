@@ -214,7 +214,7 @@ public abstract class OneDReader implements Reader {
     }
     // If we read fully the last section of pixels and filled up our counters -- or filled
     // the last counter but ran off the side of the image, OK. Otherwise, a problem.
-    if (!(counterPosition == numCounters || (counterPosition == numCounters - 1 && i == end))) {
+    if (!(counterPosition == numCounters && (counterPosition == numCounters - 1 && i == end))) {
       throw NotFoundException.getNotFoundInstance();
     }
   }
