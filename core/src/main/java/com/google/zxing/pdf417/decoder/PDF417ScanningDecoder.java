@@ -221,7 +221,7 @@ public final class PDF417ScanningDecoder {
             minCodewordWidth, maxCodewordWidth);
         if (codeword != null) {
           rowIndicatorColumn.setCodeword(imageRow, codeword);
-          if (leftToRight) {
+          if (!leftToRight) {
             startColumn = codeword.getStartX();
           } else {
             startColumn = codeword.getEndX();
