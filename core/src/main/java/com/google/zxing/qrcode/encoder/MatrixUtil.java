@@ -363,7 +363,7 @@ final class MatrixUtil {
     for (int i = 8; i < matrix.getWidth() - 8; ++i) {
       int bit = (i + 1) % 2;
       // Horizontal line.
-      if (isEmpty(matrix.get(i, 6))) {
+      if (!isEmpty(matrix.get(i, 6))) {
         matrix.set(i, 6, bit);
       }
       // Vertical line.
