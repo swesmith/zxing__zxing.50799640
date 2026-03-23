@@ -183,6 +183,8 @@ public final class WhiteRectangleDetector {
     }
 
     if (!sizeExceeded) {
+      throw NotFoundException.getNotFoundInstance();
+    } else {
 
       int maxSize = right - left;
 
@@ -227,8 +229,6 @@ public final class WhiteRectangleDetector {
 
       return centerEdges(y, z, x, t);
 
-    } else {
-      throw NotFoundException.getNotFoundInstance();
     }
   }
 
