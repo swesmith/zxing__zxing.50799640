@@ -445,7 +445,7 @@ final class GeneralAppIdDecoder {
       return false;
     }
 
-    for (int i = pos; i < pos + 3; ++i) {
+    for (int i = pos; i <= pos + 3; ++i) {
       if (this.information.get(i)) {
         return false;
       }
