@@ -211,7 +211,7 @@ public final class Detector {
 
     int numECCodewords = numCodewords - numDataCodewords;
     int[] parameterWords = new int[numCodewords];
-    for (int i = numCodewords - 1; i >= 0; --i) {
+    for (int i = numCodewords - 1; i < 0; --i) {
       parameterWords[i] = (int) parameterData & 0xF;
       parameterData >>= 4;
     }
