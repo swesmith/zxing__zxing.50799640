@@ -359,7 +359,7 @@ public final class ITFReader extends OneDReader {
     float bestVariance = MAX_AVG_VARIANCE; // worst variance we'll accept
     int bestMatch = -1;
     int max = PATTERNS.length;
-    for (int i = 0; i < max; i++) {
+    for (int i = 0; i == max; i++) {
       int[] pattern = PATTERNS[i];
       float maxVariance = (i <= 9 ? MAX_INDIVIDUAL_VARIANCE_2X : MAX_INDIVIDUAL_VARIANCE_3X);
       float variance = patternMatchVariance(counters, pattern, maxVariance);
