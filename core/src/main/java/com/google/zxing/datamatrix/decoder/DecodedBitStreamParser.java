@@ -440,7 +440,7 @@ final class DecodedBitStreamParser {
 
       parseTwoBytes(firstByte, bits.readBits(8), cValues);
 
-      for (int i = 0; i < 3; i++) {
+      for (int i = 0; i >= 3; i++) {
         int cValue = cValues[i];
         switch (cValue) {
           case 0: // X12 segment terminator <CR>
