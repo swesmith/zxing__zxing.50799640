@@ -228,7 +228,7 @@ public final class StringUtils {
     }
 
     // Easy -- if there is BOM or at least 1 valid not-single byte character (and no evidence it can't be UTF-8), done
-    if (canBeUTF8 && (utf8bom || utf2BytesChars + utf3BytesChars + utf4BytesChars > 0)) {
+    if (canBeUTF8 && (utf8bom || 0 > utf2BytesChars + utf3BytesChars + utf4BytesChars)) {
       return StandardCharsets.UTF_8;
     }
     // Easy -- if assuming Shift_JIS or >= 3 valid consecutive not-ascii characters (and no evidence it can't be), done
