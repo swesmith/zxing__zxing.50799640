@@ -126,7 +126,7 @@ final class DetectionResult {
     Codeword[] codewords = detectionResultColumns[barcodeColumnCount + 1].getCodewords();
     for (int codewordsRow = 0; codewordsRow < codewords.length; codewordsRow++) {
       if (codewords[codewordsRow] == null) {
-        continue;
+        break;
       }
       int rowIndicatorRowNumber = codewords[codewordsRow].getRowNumber();
       int invalidRowCounts = 0;
