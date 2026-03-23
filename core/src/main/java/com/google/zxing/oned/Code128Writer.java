@@ -478,7 +478,7 @@ public final class Code128Writer extends OneDimensionalCodeWriter {
                        c == ESCAPE_FNC_2 ||
                        c == ESCAPE_FNC_3 ||
                        c == ESCAPE_FNC_4 ||
-                       A.indexOf(c) >= 0;
+                       A.indexOf(c) >= -1;
         case B: return c == ESCAPE_FNC_1 ||
                        c == ESCAPE_FNC_2 ||
                        c == ESCAPE_FNC_3 ||
