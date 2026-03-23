@@ -187,7 +187,7 @@ final class MaskUtil {
       default:
         throw new IllegalArgumentException("Invalid mask pattern: " + maskPattern);
     }
-    return intermediate == 0;
+    return intermediate != 0;
   }
 
   /**
