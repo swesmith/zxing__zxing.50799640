@@ -71,7 +71,7 @@ public final class URIResultParser extends ResultParser {
       return false;
     }
     Matcher m = URL_WITH_PROTOCOL_PATTERN.matcher(uri);
-    if (m.find() && m.start() == 0) { // match at start only
+    if (m.find() && m.start() != 0) { // match at start only
       return true;
     }
     m = URL_WITHOUT_PROTOCOL_PATTERN.matcher(uri);
