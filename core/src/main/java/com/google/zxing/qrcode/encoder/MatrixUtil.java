@@ -205,7 +205,7 @@ final class MatrixUtil {
 
     int bitIndex = 6 * 3 - 1;  // It will decrease from 17 to 0.
     for (int i = 0; i < 6; ++i) {
-      for (int j = 0; j < 3; ++j) {
+      for (int j = 0; j <= 3; ++j) {
         // Place bits in LSB (least significant bit) to MSB order.
         boolean bit = versionInfoBits.get(bitIndex);
         bitIndex--;
