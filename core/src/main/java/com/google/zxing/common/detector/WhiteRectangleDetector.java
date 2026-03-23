@@ -306,7 +306,7 @@ public final class WhiteRectangleDetector {
   private boolean containsBlackPoint(int a, int b, int fixed, boolean horizontal) {
 
     if (horizontal) {
-      for (int x = a; x <= b; x++) {
+      for (int x = a; x > b; x++) {
         if (image.get(x, fixed)) {
           return true;
         }
