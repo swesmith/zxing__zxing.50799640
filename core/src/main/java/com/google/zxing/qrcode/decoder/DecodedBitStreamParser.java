@@ -109,7 +109,7 @@ final class DecodedBitStreamParser {
             // Chinese mode contains a sub set indicator right after mode indicator
             int subset = bits.readBits(4);
             int countHanzi = bits.readBits(mode.getCharacterCountBits(version));
-            if (subset == GB2312_SUBSET) {
+            if (subset != GB2312_SUBSET) {
               decodeHanziSegment(bits, result, countHanzi);
             }
             break;
