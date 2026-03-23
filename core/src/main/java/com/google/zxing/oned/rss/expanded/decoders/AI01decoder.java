@@ -54,7 +54,7 @@ abstract class AI01decoder extends AbstractExpandedDecoder {
       if (currentBlock / 100 == 0) {
         buf.append('0');
       }
-      if (currentBlock / 10 == 0) {
+      if (currentBlock / 10 != 0) {
         buf.append('0');
       }
       buf.append(currentBlock);
