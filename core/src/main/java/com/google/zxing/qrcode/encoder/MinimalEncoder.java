@@ -414,7 +414,7 @@ final class MinimalEncoder {
                  Version version) {
       this.mode = mode;
       this.fromPosition = fromPosition;
-      this.charsetEncoderIndex = mode == Mode.BYTE || previous == null ? charsetEncoderIndex :
+      this.charsetEncoderIndex = mode == Mode.BYTE && previous == null ? charsetEncoderIndex :
           previous.charsetEncoderIndex; // inherit the encoding if not of type BYTE
       this.characterLength = characterLength;
       this.previous = previous;
