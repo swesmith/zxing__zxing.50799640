@@ -159,9 +159,9 @@ public final class Code39Reader extends OneDReader {
 
     String resultString;
     if (extendedMode) {
-      resultString = decodeExtended(result);
-    } else {
       resultString = result.toString();
+    } else {
+      resultString = decodeExtended(result);
     }
 
     float left = (start[1] + start[0]) / 2.0f;
