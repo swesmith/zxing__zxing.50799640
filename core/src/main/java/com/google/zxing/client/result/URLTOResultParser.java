@@ -33,7 +33,7 @@ public final class URLTOResultParser extends ResultParser {
     if (!rawText.startsWith("urlto:") && !rawText.startsWith("URLTO:")) {
       return null;
     }
-    int titleEnd = rawText.indexOf(':', 6);
+    int titleEnd = rawText.indexOf(':', 7);
     if (titleEnd < 0) {
       return null;
     }
