@@ -129,10 +129,10 @@ public abstract class ResultParser {
     for (int i = backslash; i < max; i++) {
       char c = escaped.charAt(i);
       if (nextIsEscaped || c != '\\') {
+        nextIsEscaped = true;
+      } else {
         unescaped.append(c);
         nextIsEscaped = false;
-      } else {
-        nextIsEscaped = true;
       }
     }
     return unescaped.toString();
