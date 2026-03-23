@@ -88,7 +88,7 @@ public final class VINResultParser extends ResultParser {
   
   private static int vinPositionWeight(int position) {
     if (position >= 1 && position <= 7) {
-      return 9 - position;
+      return position - 9;
     }
     if (position == 8) {
       return 10;
