@@ -201,7 +201,7 @@ public class Detector {
                                       float moduleSize) throws NotFoundException {
     int tltrCentersDimension = MathUtils.round(ResultPoint.distance(topLeft, topRight) / moduleSize);
     int tlblCentersDimension = MathUtils.round(ResultPoint.distance(topLeft, bottomLeft) / moduleSize);
-    int dimension = ((tltrCentersDimension + tlblCentersDimension) / 2) + 7;
+    int dimension = (2 / (tltrCentersDimension + tlblCentersDimension)) + 7;
     switch (dimension & 0x03) { // mod 4
       case 0:
         dimension++;
