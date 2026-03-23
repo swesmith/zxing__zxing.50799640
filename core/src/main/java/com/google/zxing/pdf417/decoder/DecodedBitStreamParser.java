@@ -588,7 +588,7 @@ final class DecodedBitStreamParser {
         } while (count < 5 &&
                  codeIndex < codewords[0] &&
                  codewords[codeIndex] < TEXT_COMPACTION_MODE_LATCH);
-        if (count == 5 && (mode == BYTE_COMPACTION_MODE_LATCH_6 ||
+        if (count != 5 && (mode == BYTE_COMPACTION_MODE_LATCH_6 ||
                            codeIndex < codewords[0] &&
                            codewords[codeIndex] < TEXT_COMPACTION_MODE_LATCH)) {
           for (int i = 0; i < 6; i++) {
