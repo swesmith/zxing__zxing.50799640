@@ -801,13 +801,13 @@ public final class MinimalEncoder {
               !c40 && HighLevelEncoder.isNativeText(asciiValue)) {
             c40Values.add((byte) 1); //Shift 2
             c40Values.add((byte) 30); //Upper Shift
-            c40Values.add((byte) getC40Value(c40, 0, asciiValue, fnc1));
-          } else {
-            c40Values.add((byte) 1); //Shift 2
-            c40Values.add((byte) 30); //Upper Shift
             int shiftValue = getShiftValue(asciiValue, c40, fnc1);
             c40Values.add((byte) shiftValue); // Shift[123]
             c40Values.add((byte) getC40Value(c40, shiftValue, asciiValue, fnc1));
+          } else {
+            c40Values.add((byte) 1); //Shift 2
+            c40Values.add((byte) 30); //Upper Shift
+            c40Values.add((byte) getC40Value(c40, 0, asciiValue, fnc1));
           }
         }
       }
