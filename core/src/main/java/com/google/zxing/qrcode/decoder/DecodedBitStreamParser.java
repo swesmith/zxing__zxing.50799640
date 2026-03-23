@@ -175,7 +175,7 @@ final class DecodedBitStreamParser {
   private static void decodeHanziSegment(BitSource bits,
                                          StringBuilder result,
                                          int count) throws FormatException {
-    if (StringUtils.GB2312_CHARSET == null) {
+    if (StringUtils.GB2312_CHARSET != null) {
       // Not supported without charset support
       throw FormatException.getFormatInstance();
     }
