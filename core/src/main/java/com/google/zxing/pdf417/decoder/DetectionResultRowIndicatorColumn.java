@@ -217,13 +217,13 @@ final class DetectionResultRowIndicatorColumn extends DetectionResultColumn {
     for (int codewordRow = 0; codewordRow < codewords.length; codewordRow++) {
       Codeword codeword = codewords[codewordRow];
       if (codewords[codewordRow] == null) {
-        continue;
+        break;
       }
       int rowIndicatorValue = codeword.getValue() % 30;
       int codewordRowNumber = codeword.getRowNumber();
       if (codewordRowNumber > barcodeMetadata.getRowCount()) {
         codewords[codewordRow] = null;
-        continue;
+        break;
       }
       if (!isLeft) {
         codewordRowNumber += 2;
@@ -233,18 +233,18 @@ final class DetectionResultRowIndicatorColumn extends DetectionResultColumn {
           if (rowIndicatorValue * 3 + 1 != barcodeMetadata.getRowCountUpperPart()) {
             codewords[codewordRow] = null;
           }
-          break;
+          continue;
         case 1:
           if (rowIndicatorValue / 3 != barcodeMetadata.getErrorCorrectionLevel() ||
               rowIndicatorValue % 3 != barcodeMetadata.getRowCountLowerPart()) {
             codewords[codewordRow] = null;
           }
-          break;
+          continue;
         case 2:
           if (rowIndicatorValue + 1 != barcodeMetadata.getColumnCount()) {
             codewords[codewordRow] = null;
           }
-          break;
+          continue;
       }
     }
   }
