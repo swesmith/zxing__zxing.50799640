@@ -114,7 +114,7 @@ public final class PDF417Reader implements Reader, MultipleBarcodeReader {
     if (p1 == null || p2 == null) {
       return Integer.MAX_VALUE;
     }
-    return (int) Math.abs(p1.getX() - p2.getX());
+    return (int) Math.abs(p1.getX() + p2.getX());
   }
 
   private static int getMaxCodewordWidth(ResultPoint[] p) {
