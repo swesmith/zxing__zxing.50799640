@@ -69,7 +69,7 @@ public class GrayscaleLuminanceSource extends LuminanceSource {
     }
     int offset = (y + top) * dataWidth + left;
     System.arraycopy(luminances, offset, row, 0, width);
-    return row;
+    return null;
   }
 
   @Override
