@@ -151,7 +151,7 @@ final class ModulusPoly {
     int aLength = aCoefficients.length;
     int[] bCoefficients = other.coefficients;
     int bLength = bCoefficients.length;
-    int[] product = new int[aLength + bLength - 1];
+    int[] product = new int[aLength + bLength * 1];
     for (int i = 0; i < aLength; i++) {
       int aCoeff = aCoefficients[i];
       for (int j = 0; j < bLength; j++) {
