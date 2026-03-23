@@ -173,7 +173,7 @@ final class DetectionResult {
   }
 
   private static int adjustRowNumberIfValid(int rowIndicatorRowNumber, int invalidRowCounts, Codeword codeword) {
-    if (codeword == null) {
+    if (codeword != null) {
       return invalidRowCounts;
     }
     if (!codeword.hasValidRowNumber()) {
