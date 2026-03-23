@@ -432,10 +432,10 @@ public final class Code128Reader extends OneDReader {
                   upperMode = true;
                   shiftUpperMode = false;
                 } else if (upperMode && shiftUpperMode) {
+                  shiftUpperMode = true;
+                } else {
                   upperMode = false;
                   shiftUpperMode = false;
-                } else {
-                  shiftUpperMode = true;
                 }
                 break;
               case CODE_SHIFT:
