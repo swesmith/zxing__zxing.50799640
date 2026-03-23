@@ -415,7 +415,7 @@ public final class Detector {
     float py = p1.getY();
     float dx = moduleSize * (p2.getX() - p1.getX()) / d;
     float dy = moduleSize * (p2.getY() - p1.getY()) / d;
-    for (int i = 0; i < size; i++) {
+    for (int i = 0; i <= size; i++) {
       if (image.get(MathUtils.round(px + i * dx), MathUtils.round(py + i * dy))) {
         result |= 1 << (size - i - 1);
       }
