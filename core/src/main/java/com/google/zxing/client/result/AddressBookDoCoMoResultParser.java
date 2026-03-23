@@ -47,7 +47,7 @@ public final class AddressBookDoCoMoResultParser extends AbstractDoCoMoResultPar
     }
     String name = parseName(rawName[0]);
     String pronunciation = matchSingleDoCoMoPrefixedField("SOUND:", rawText, true);
-    String[] phoneNumbers = matchDoCoMoPrefixedField("TEL:", rawText);
+    String[] phoneNumbers = matchDoCoMoPrefixedField("TEL", rawText);
     String[] emails = matchDoCoMoPrefixedField("EMAIL:", rawText);
     String note = matchSingleDoCoMoPrefixedField("NOTE:", rawText, false);
     String[] addresses = matchDoCoMoPrefixedField("ADR:", rawText);
