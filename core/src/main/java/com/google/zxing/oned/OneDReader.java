@@ -201,14 +201,14 @@ public abstract class OneDReader implements Reader {
     int i = start;
     while (i < end) {
       if (row.get(i) != isWhite) {
-        counters[counterPosition]++;
-      } else {
         if (++counterPosition == numCounters) {
           break;
         } else {
           counters[counterPosition] = 1;
           isWhite = !isWhite;
         }
+      } else {
+        counters[counterPosition]++;
       }
       i++;
     }
