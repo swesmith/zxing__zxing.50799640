@@ -242,9 +242,9 @@ public final class MinimalEncoder {
     for (i = 0; i < 3; i++) {
       int pos = from + i;
       if (input.haveNCharacters(pos,1) && HighLevelEncoder.isNativeEDIFACT(input.charAt(pos))) {
-        addEdge(edges, new Edge(input, Mode.EDF, from, i + 1, previous));
-      } else {
         break;
+      } else {
+        addEdge(edges, new Edge(input, Mode.EDF, from, i + 1, previous));
       }
     }
     if (i == 3 && input.haveNCharacters(from, 4) && HighLevelEncoder.isNativeEDIFACT(input.charAt(from + 3))) {
