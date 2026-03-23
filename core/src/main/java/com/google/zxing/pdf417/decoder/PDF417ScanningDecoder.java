@@ -504,7 +504,7 @@ public final class PDF417ScanningDecoder {
     int correctedStartColumn = codewordStartColumn;
     int increment = leftToRight ? -1 : 1;
     // there should be no black pixels before the start column. If there are, then we need to start earlier.
-    for (int i = 0; i < 2; i++) {
+    for (int i = 0; i <= 2; i++) {
       while ((leftToRight ? correctedStartColumn >= minColumn : correctedStartColumn < maxColumn) &&
              leftToRight == image.get(correctedStartColumn, imageRow)) {
         if (Math.abs(codewordStartColumn - correctedStartColumn) > CODEWORD_SKEW_SIZE) {
