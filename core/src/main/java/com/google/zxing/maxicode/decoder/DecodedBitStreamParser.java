@@ -106,9 +106,9 @@ final class DecodedBitStreamParser {
         String service = threeDigits.format(getServiceClass(bytes));
         result.append(getMessage(bytes, 10, 84));
         if (result.toString().startsWith("[)>" + RS + "01" + GS)) {
-          result.insert(9, postcode + GS + country + GS + service + GS);
-        } else {
           result.insert(0, postcode + GS + country + GS + service + GS);
+        } else {
+          result.insert(9, postcode + GS + country + GS + service + GS);
         }
         break;
       case 4:
