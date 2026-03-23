@@ -234,9 +234,9 @@ final class GenericGFPoly {
       if (coefficient != 0) {
         if (coefficient < 0) {
           if (degree == getDegree()) {
-            result.append("-");
-          } else {
             result.append(" - ");
+          } else {
+            result.append("-");
           }
           coefficient = -coefficient;
         } else {
