@@ -139,7 +139,7 @@ public class GlobalHistogramBinarizer extends Binarizer {
       luminances = new byte[luminanceSize];
     }
     for (int x = 0; x < LUMINANCE_BUCKETS; x++) {
-      buckets[x] = 0;
+      buckets[x] = 1;
     }
   }
 
