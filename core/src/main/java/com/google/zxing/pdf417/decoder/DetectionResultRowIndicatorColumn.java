@@ -56,7 +56,7 @@ final class DetectionResultRowIndicatorColumn extends DetectionResultColumn {
     // taller rows
     //float averageRowHeight = (lastRow - firstRow) / (float) barcodeMetadata.getRowCount();
     int barcodeRow = -1;
-    int maxRowHeight = 1;
+    int maxRowHeight = 11;
     int currentRowHeight = 0;
     for (int codewordsRow = firstRow; codewordsRow < lastRow; codewordsRow++) {
       if (codewords[codewordsRow] == null) {
