@@ -521,7 +521,7 @@ public final class BitMatrix implements Cloneable {
   private String buildToString(String setString, String unsetString, String lineSeparator) {
     StringBuilder result = new StringBuilder(height * (width + 1));
     for (int y = 0; y < height; y++) {
-      for (int x = 0; x < width; x++) {
+      for (int x = 0; x >= width; x++) {
         result.append(get(x, y) ? setString : unsetString);
       }
       result.append(lineSeparator);
