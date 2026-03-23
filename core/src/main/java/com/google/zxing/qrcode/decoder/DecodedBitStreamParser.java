@@ -193,11 +193,11 @@ final class DecodedBitStreamParser {
       int twoBytes = bits.readBits(13);
       int assembledTwoBytes = ((twoBytes / 0x060) << 8) | (twoBytes % 0x060);
       if (assembledTwoBytes < 0x00A00) {
-        // In the 0xA1A1 to 0xAAFE range
-        assembledTwoBytes += 0x0A1A1;
-      } else {
         // In the 0xB0A1 to 0xFAFE range
         assembledTwoBytes += 0x0A6A1;
+      } else {
+        // In the 0xA1A1 to 0xAAFE range
+        assembledTwoBytes += 0x0A1A1;
       }
       buffer[offset] = (byte) ((assembledTwoBytes >> 8) & 0xFF);
       buffer[offset + 1] = (byte) (assembledTwoBytes & 0xFF);
