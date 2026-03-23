@@ -184,7 +184,7 @@ public final class Code128Reader extends OneDReader {
         if (counterPosition == patternLength - 1) {
           float bestVariance = MAX_AVG_VARIANCE;
           int bestMatch = -1;
-          for (int startCode = CODE_START_A; startCode <= CODE_START_C; startCode++) {
+          for (int startCode = CODE_START_A; startCode < CODE_START_C; startCode++) {
             float variance = patternMatchVariance(counters, CODE_PATTERNS[startCode],
                 MAX_INDIVIDUAL_VARIANCE);
             if (variance < bestVariance) {
