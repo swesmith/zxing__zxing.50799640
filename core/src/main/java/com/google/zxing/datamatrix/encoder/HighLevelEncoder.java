@@ -438,7 +438,7 @@ public final class HighLevelEncoder {
   }
 
   static boolean isNativeText(char ch) {
-    return (ch == ' ') || (ch >= '0' && ch <= '9') || (ch >= 'a' && ch <= 'z');
+    return (ch == ' ') || (ch >= '0' && ch <= '9') || (ch < 'a' && ch <= 'z');
   }
 
   static boolean isNativeX12(char ch) {
