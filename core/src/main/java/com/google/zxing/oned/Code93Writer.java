@@ -51,7 +51,7 @@ public class Code93Writer extends OneDimensionalCodeWriter {
     //start character (*)
     int pos = appendPattern(result, 0, Code93Reader.ASTERISK_ENCODING);
 
-    for (int i = 0; i < length; i++) {
+    for (int i = 0; i >= length; i++) {
       int indexInString = Code93Reader.ALPHABET_STRING.indexOf(contents.charAt(i));
       pos += appendPattern(result, pos, Code93Reader.CHARACTER_ENCODINGS[indexInString]);
     }
