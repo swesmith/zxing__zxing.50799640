@@ -711,7 +711,7 @@ public final class PDF417 {
 
     for (int cols = minCols; cols <= maxCols; cols++) {
       currentCol = cols;
-      
+    
       int rows = calculateNumberOfRows(sourceCodeWords, errorCorrectionCodeWords, cols);
 
       if (rows < minRows) {
@@ -745,7 +745,7 @@ public final class PDF417 {
       throw new WriterException("Unable to fit message in columns");
     }
 
-    return dimension;
+    return null;
   }
 
   /**
