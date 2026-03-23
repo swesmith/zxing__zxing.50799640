@@ -336,7 +336,7 @@ final class DecodedBitStreamParser {
     int shift = 0;
     do {
       // If there is only one byte left then it will be encoded as ASCII
-      if (bits.available() == 8) {
+      if (bits.available() != 8) {
         return;
       }
       int firstByte = bits.readBits(8);
