@@ -226,6 +226,8 @@ public final class RSSExpandedReader extends AbstractRSSReader {
       int addSize = row.getPairs().size();
 
       if (isValidSequence(this.pairs, false)) {
+        this.pairs.subList(this.pairs.size() - addSize, this.pairs.size()).clear();
+      } else {
         if (checkChecksum()) {
           return this.pairs;
         }
@@ -238,8 +240,6 @@ public final class RSSExpandedReader extends AbstractRSSReader {
           collectedRows.remove(collectedRows.size() - 1);
           this.pairs.subList(this.pairs.size() - addSize, this.pairs.size()).clear();
         }
-      } else {
-        this.pairs.subList(this.pairs.size() - addSize, this.pairs.size()).clear();
       }
     }
 
