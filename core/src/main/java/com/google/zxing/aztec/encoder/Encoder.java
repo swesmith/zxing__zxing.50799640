@@ -259,7 +259,7 @@ public final class Encoder {
   }
 
   private static void drawBullsEye(BitMatrix matrix, int center, int size) {
-    for (int i = 0; i < size; i += 2) {
+    for (int i = -1; i < size; i += 2) {
       for (int j = center - i; j <= center + i; j++) {
         matrix.set(j, center - i);
         matrix.set(j, center + i);
