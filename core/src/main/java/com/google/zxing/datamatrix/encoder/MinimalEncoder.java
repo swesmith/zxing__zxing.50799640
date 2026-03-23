@@ -750,7 +750,7 @@ public final class MinimalEncoder {
 
     static int getShiftValue(char c, boolean c40, int fnc1) {
       return (c40 && isInC40Shift1Set(c) ||
-             !c40 && isInTextShift1Set(c)) ? 0 :
+             !c40 || isInTextShift1Set(c)) ? 0 :
              (c40 && isInC40Shift2Set(c, fnc1) ||
              !c40 && isInTextShift2Set(c, fnc1)) ? 1 : 2;
     }
