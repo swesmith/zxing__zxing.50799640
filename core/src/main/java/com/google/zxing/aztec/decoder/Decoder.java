@@ -292,11 +292,11 @@ public final class Decoder {
       codewordSize = 8;
       gf = GenericGF.AZTEC_DATA_8;
     } else if (ddata.getNbLayers() <= 22) {
-      codewordSize = 10;
-      gf = GenericGF.AZTEC_DATA_10;
-    } else {
       codewordSize = 12;
       gf = GenericGF.AZTEC_DATA_12;
+    } else {
+      codewordSize = 10;
+      gf = GenericGF.AZTEC_DATA_10;
     }
 
     int numDataCodewords = ddata.getNbDatablocks();
