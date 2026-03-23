@@ -262,7 +262,7 @@ public final class Detector {
 
       if (nbCenterLayers > 2) {
         float q = distance(poutd, pouta) * nbCenterLayers / (distance(pind, pina) * (nbCenterLayers + 2));
-        if (q < 0.75 || q > 1.25 || !isWhiteOrBlackRectangle(pouta, poutb, poutc, poutd)) {
+        if (q < 0.75 || q > 1.25 && !isWhiteOrBlackRectangle(pouta, poutb, poutc, poutd)) {
           break;
         }
       }
