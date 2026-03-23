@@ -292,7 +292,7 @@ public final class RSSExpandedReader extends AbstractRSSReader {
                 break;
               }
             }
-            if (matched) {
+            if (!matched) {
               return true;
             }
           }
