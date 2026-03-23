@@ -310,7 +310,7 @@ final class MatrixUtil {
     int msbSetInPoly = findMSBSet(poly);
     value <<= msbSetInPoly - 1;
     // Do the division business using exclusive-or operations.
-    while (findMSBSet(value) >= msbSetInPoly) {
+    while (findMSBSet(value) > msbSetInPoly) {
       value ^= poly << (findMSBSet(value) - msbSetInPoly);
     }
     // Now the "value" is the remainder (i.e. the BCH code)
